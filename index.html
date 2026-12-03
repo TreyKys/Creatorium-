@@ -37,6 +37,7 @@
     <nav class="nav__links" aria-label="Primary">
       <a href="#story">Story</a>
       <a href="#products">Products</a>
+      <a href="#beam-spotlight">Beam</a>
       <a href="#engine-room">Engine Room</a>
       <a href="#contact" class="nav__cta">Connect</a>
     </nav>
@@ -91,7 +92,7 @@
         </div>
         <div class="story__stats reveal" style="--d:.15s">
           <div class="stat">
-            <span class="stat__num">6</span>
+            <span class="stat__num">7</span>
             <span class="stat__label">Products in the ecosystem</span>
           </div>
           <div class="stat">
@@ -204,6 +205,39 @@
           </a>
         </article>
       </div>
+
+      <!-- FEATURED UTILITY RELEASE — BEAM (iOS → WINDOWS OFFLINE BULK TRANSFER) -->
+      <article class="beam-spotlight reveal" id="beam-spotlight" aria-labelledby="beam-spotlight-title">
+        <div class="beam-spotlight__copy">
+          <div class="card__head" style="margin-bottom:.8rem">
+            <span class="card__num" style="color:rgba(255,255,255,.55)">NEW RELEASE</span>
+            <h3 id="beam-spotlight-title" style="color:#ffffff">Beam</h3>
+            <span class="beam-tag-live"><span class="beam-dot"></span>LIVE ON iOS &middot; PRODUCT OF ND LABS</span>
+          </div>
+          <p class="beam-spotlight__headline">
+            Move your entire iPhone camera roll to any Windows laptop&mdash;100% offline, zero compression, nothing installed on Windows.
+          </p>
+          <p class="beam-spotlight__pitch">
+            Built for creators whose iPhones are choked with 4K videos. Beam turns your iPhone&rsquo;s Personal Hotspot or local Wi&#8209;Fi into a direct radio transfer server so Microsoft Edge or Chrome writes unmodified HEIC, ProRAW, Live Photos, and MOV originals straight into <code>YYYY/MM Month</code> folders&mdash;with millisecond crash-resume and optional verified-only space cleanup.
+          </p>
+          <div class="beam-spotlight__actions">
+            <button type="button" class="beam-btn-neon" id="openBeamModalBtn">
+              DOWNLOAD BEAM.IPA &darr;
+            </button>
+            <a class="beam-btn-outline" href="beam/">
+              EXPLORE BEAM ARCHITECTURE &nearr;
+            </a>
+          </div>
+        </div>
+
+        <div class="beam-spotlight__visual">
+          <img src="beam/assets/beam-desk.jpg" alt="Beam running offline between iPhone and Windows laptop" loading="lazy" />
+          <div class="beam-spotlight__caption">
+            <span>0 KB Internet &middot; 4&times; Parallel Streams &middot; ZIP64 Fallback</span>
+            <span id="homeBeamVersion">Product of ND Labs</span>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -344,6 +378,8 @@
     <div class="footer__inner">
       <span>&copy; <span id="year">2026</span> NeuroDev Labs. Lagos, Nigeria.</span>
       <span class="footer__privacy">
+        <a href="beam/">Beam for iOS</a>
+        <span aria-hidden="true">·</span>
         <a href="Context/privacy/">Context Privacy</a>
         <span aria-hidden="true">·</span>
         <a href="magnum-opus/privacy/">Magnum Opus Privacy</a>
@@ -351,6 +387,41 @@
       <span class="footer__tag">Elevating the world, one ecosystem at a time.</span>
     </div>
   </footer>
+
+  <!-- ============ BEAM DOWNLOAD & SIDELOAD MODAL ============ -->
+  <div class="beam-modal" id="beamDownloadModal" role="dialog" aria-modal="true" aria-labelledby="beamModalTitle" hidden>
+    <div class="beam-modal__card">
+      <div class="beam-modal__head">
+        <div style="display:flex;align-items:center;gap:.75rem">
+          <img src="beam/assets/beam-icon.png" alt="Beam icon" class="beam-modal__icon" />
+          <div>
+            <h3 id="beamModalTitle">Install Beam for iOS</h3>
+            <span class="beam-modal__sub" id="beamModalMeta">Product of ND Labs &middot; Free Sideload</span>
+          </div>
+        </div>
+        <button type="button" class="beam-modal__close" id="closeBeamModalBtn" aria-label="Close Beam modal">&times;</button>
+      </div>
+
+      <div id="beamModalPaused" class="beam-modal__paused" hidden></div>
+
+      <div id="beamModalActive">
+        <a id="beamModalDownloadLink" href="https://github.com/TreyKys/beam/releases/latest/download/Beam.ipa" class="beam-btn-neon" style="width:100%;justify-content:center;margin-bottom:1rem">
+          <span id="beamModalDownloadLabel">DOWNLOAD BEAM.IPA</span>
+        </a>
+
+        <ol class="beam-modal__steps">
+          <li><strong>1. Install Sideloadly on Windows:</strong> Grab <a href="https://sideloadly.io/" target="_blank" rel="noopener">Sideloadly</a> (free) and plug your iPhone into your laptop once via USB.</li>
+          <li><strong>2. Drop <code>Beam.ipa</code> in:</strong> Sign with any free Apple ID&mdash;no paid Apple Developer account required.</li>
+          <li><strong>3. Trust &amp; Beam Offline:</strong> Trust your Apple ID under <strong>Settings &rarr; General &rarr; VPN &amp; Device Management</strong>, turn on <strong>Personal Hotspot</strong> (Mobile Data can stay OFF), and open the local link on your PC.</li>
+        </ol>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem;font-size:.82rem">
+          <a href="beam/" style="color:#39FF14;text-decoration:none;font-family:var(--font-display)">Full Architecture &amp; Specs &rarr;</a>
+          <span style="color:rgba(255,255,255,.5)">Product of ND Labs</span>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="neuro-lab.js" defer></script>
   <script src="site.js" defer></script>
