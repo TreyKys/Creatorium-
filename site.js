@@ -38,10 +38,15 @@
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
-  /* Beam Download Modal + ND Labs Remote Control Hydration */
+  /* Beam Download Modal + Model Dropdown + ND Labs Remote Control Hydration */
   var beamModal = document.getElementById("beamDownloadModal");
   var openBeamBtn = document.getElementById("openBeamModalBtn");
   var closeBeamBtn = document.getElementById("closeBeamModalBtn");
+  var homeGuideMount = document.getElementById("homeBeamInstallMount");
+
+  if (homeGuideMount && window.NDLabsBeamGuide) {
+    window.NDLabsBeamGuide.mount(homeGuideMount, { id: "home-modal", compact: true });
+  }
 
   function openBeamModal() {
     if (beamModal) beamModal.hidden = false;
@@ -62,9 +67,12 @@
   }
 
   if (beamModal) {
-    fetch("beam/control.json?t=" + Date.now(), { cache: "no-store" })
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var tmr = ctrl ? setTimeout(function () { ctrl.abort(); }, 5000) : null;
+    fetch("beam/control.json?t=" + Date.now(), { cache: "no-store", signal: ctrl ? ctrl.signal : undefined })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (cfg) {
+        if (tmr) clearTimeout(tmr);
         if (!cfg) return;
         var dlLink = document.getElementById("beamModalDownloadLink");
         var dlLabel = document.getElementById("beamModalDownloadLabel");
@@ -92,6 +100,8 @@
           if (homeVer) homeVer.textContent = "Product of ND Labs · " + ver;
         }
       })
-      .catch(function () {});
+      .catch(function () {
+        if (tmr) clearTimeout(tmr);
+      });
   }
 })();

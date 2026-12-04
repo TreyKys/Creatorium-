@@ -409,14 +409,10 @@
           <span id="beamModalDownloadLabel">DOWNLOAD BEAM.IPA</span>
         </a>
 
-        <ol class="beam-modal__steps">
-          <li><strong>1. Install Sideloadly on Windows:</strong> Grab <a href="https://sideloadly.io/" target="_blank" rel="noopener">Sideloadly</a> (free) and plug your iPhone into your laptop once via USB.</li>
-          <li><strong>2. Drop <code>Beam.ipa</code> in:</strong> Sign with any free Apple ID&mdash;no paid Apple Developer account required.</li>
-          <li><strong>3. Trust &amp; Beam Offline:</strong> Trust your Apple ID under <strong>Settings &rarr; General &rarr; VPN &amp; Device Management</strong>, turn on <strong>Personal Hotspot</strong> (Mobile Data can stay OFF), and open the local link on your PC.</li>
-        </ol>
+        <div id="homeBeamInstallMount"></div>
 
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem;font-size:.82rem">
-          <a href="beam/" style="color:#39FF14;text-decoration:none;font-family:var(--font-display)">Full Architecture &amp; Specs &rarr;</a>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem;font-size:.82rem;flex-wrap:wrap;gap:.5rem">
+          <a href="beam/#install" style="color:#39FF14;text-decoration:none;font-family:var(--font-display)">Full iPhone 11–18 Setup &amp; Architecture &rarr;</a>
           <span style="color:rgba(255,255,255,.5)">Product of ND Labs</span>
         </div>
       </div>
@@ -424,6 +420,7 @@
   </div>
 
   <script src="neuro-lab.js" defer></script>
+  <script src="beam/install-guide.js" defer></script>
   <script src="site.js" defer></script>
 </body>
 </html>

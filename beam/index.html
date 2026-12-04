@@ -404,12 +404,177 @@
     }
     .footer-inner a:hover { color: var(--primary); }
 
-    /* Download & Sideload Modal */
+    /* Interactive iPhone 11 -> 18 Installation Guide & Download Modal */
+    @keyframes beamSpin {
+      to { transform: rotate(360deg); }
+    }
+    .mini-spin {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 2px solid rgba(57, 255, 20, 0.25);
+      border-top-color: var(--primary);
+      animation: beamSpin 0.72s linear infinite;
+      display: inline-block;
+    }
+
+    .install-band {
+      background: var(--surface-low);
+      border-top: 1px solid var(--outline-variant);
+      padding: 52px 24px;
+    }
+    .install-card {
+      background: var(--surface-lowest);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .beam-guide {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .beam-guide__selector-box {
+      background: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .beam-guide__label {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+    }
+    .beam-guide__count {
+      color: var(--on-surface-variant);
+      background: var(--surface-high);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      font-size: 10.5px;
+    }
+    .beam-guide__select-wrap {
+      position: relative;
+    }
+    .beam-guide__select {
+      width: 100%;
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: var(--surface-lowest);
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2339FF14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      border: 1px solid var(--primary);
+      border-radius: var(--radius);
+      color: var(--on-surface);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 11px 40px 11px 14px;
+      cursor: pointer;
+      outline: none;
+    }
+    .beam-guide__select:focus {
+      box-shadow: 0 0 0 2px rgba(57, 255, 20, 0.25);
+    }
+    .beam-guide__select optgroup {
+      background: #141417;
+      color: #39FF14;
+      font-family: var(--font-body);
+      font-weight: 700;
+    }
+    .beam-guide__select option {
+      background: #18181C;
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+    .beam-guide__specs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    @media (max-width: 780px) {
+      .beam-guide__specs { grid-template-columns: repeat(2, 1fr); }
+    }
+    .beam-spec-chip {
+      background: var(--surface-lowest);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .beam-spec-chip .k {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .beam-spec-chip .v {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .beam-spec-chip .v.neon { color: var(--primary); }
+    .beam-guide__model-note {
+      font-size: 12.5px;
+      color: var(--on-surface-variant);
+      border-left: 2px solid var(--primary);
+      padding-left: 10px;
+    }
+    .beam-guide__steps {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .beam-guide__steps.beam-guide__steps--compact {
+      grid-template-columns: 1fr;
+    }
+    @media (max-width: 860px) {
+      .beam-guide__steps { grid-template-columns: 1fr; }
+    }
+    .beam-guide__steps li {
+      background: var(--surface-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+    }
+    .beam-guide__steps li strong { color: var(--on-surface); }
+    .beam-guide__steps li a { color: var(--primary); font-weight: 600; }
+    .beam-guide__steps li code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--on-surface);
+      background: var(--surface-high);
+      padding: 1px 5px;
+      border-radius: var(--radius-sm);
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(9, 9, 11, 0.78);
+      background: rgba(9, 9, 11, 0.82);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
@@ -419,31 +584,17 @@
     .modal-backdrop.open { display: flex; }
     .modal-card {
       width: 100%;
-      max-width: 580px;
+      max-width: 680px;
+      max-height: 88vh;
+      overflow-y: auto;
       background: var(--surface-lowest);
       border: 1px solid var(--outline-variant);
       border-radius: var(--radius-lg);
-      padding: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       gap: 16px;
     }
-    .step-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .step-list li {
-      background: var(--surface-low);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--radius);
-      padding: 11px 13px;
-      font-size: 13.5px;
-      color: var(--on-surface-variant);
-    }
-    .step-list li strong { color: var(--on-surface); }
-    .step-list li a { color: var(--primary); }
   </style>
 </head>
 <body>
@@ -460,16 +611,17 @@
       </div>
 
       <nav class="nav-links" aria-label="Beam sections">
+        <a href="#install">iPhone 11–18 Install Guide</a>
         <a href="#architecture">Architecture</a>
         <a href="#modes">Transfer Modes</a>
-        <a href="#cleanup">Verified Cleanup</a>
         <a href="/">All ND Labs Products</a>
       </nav>
 
       <div class="nav-actions">
         <span id="liveReleasePill" class="status-pill tabular">
-          <span class="dot"></span>
-          <span id="liveReleaseText">Active Release</span>
+          <span id="liveReleaseSpin" class="mini-spin" aria-hidden="true"></span>
+          <span id="liveReleaseDot" class="dot" style="display:none"></span>
+          <span id="liveReleaseText">Checking Release…</span>
         </span>
         <button id="navDownloadBtn" type="button" class="btn btn-primary" style="padding:8px 14px;font-size:13px">
           Download Beam.ipa
@@ -497,7 +649,7 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
             <span id="heroDownloadLabel">Download Beam for iOS (.ipa)</span>
           </button>
-          <a href="#architecture" class="btn btn-secondary">Inspect Engineering Stack</a>
+          <a href="#install" class="btn btn-secondary">iPhone 11–18 Setup Guide ↓</a>
         </div>
 
         <div class="hero-metrics">
@@ -510,8 +662,8 @@
             <div class="lbl">Parallel Atomic Disk Writes</div>
           </div>
           <div>
-            <div class="num tabular">0 MB Temp</div>
-            <div class="lbl">Store-Only ZIP64 Fallback</div>
+            <div class="num tabular">37 Models</div>
+            <div class="lbl">iPhone 11 → iPhone 18 Verified</div>
           </div>
         </div>
       </div>
@@ -527,8 +679,31 @@
       </div>
     </section>
 
+    <!-- Interactive iPhone 11 -> iPhone 18 Model-Specific Installation Guide -->
+    <section id="install" class="install-band">
+      <div class="section-wrap">
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+          <div>
+            <span class="eyebrow-pill" style="margin-bottom:8px">MODEL-TAILORED INSTALLATION · FREE APPLE ID ($0)</span>
+            <h2>Install Beam on Your iPhone (iPhone 11 → iPhone 18)</h2>
+            <p style="color:var(--on-surface-variant);margin-top:4px;max-width:68ch">
+              Pick your exact iPhone model below to see the right USB pairing cable, non-Microsoft-Store Windows drivers, exact Developer Mode activation sequence, and fastest 5 GHz radio setting for your hardware.
+            </p>
+          </div>
+          <a id="inlineIpaBtn" href="https://github.com/TreyKys/beam/releases/latest/download/Beam.ipa" class="btn btn-primary">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span id="inlineIpaLabel">Download Beam.ipa</span>
+          </a>
+        </div>
+
+        <div class="install-card">
+          <div id="pageInstallGuideMount"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- 4 Engineering Pillars -->
-    <section id="architecture" class="band">
+    <section id="architecture" class="band" style="background:var(--surface)">
       <div class="section-wrap">
         <div>
           <h2>Why Beam works sharper than Xender or Snapdrop</h2>
@@ -590,19 +765,19 @@
       <h2>Three Ways to Connect — Zero Internet Required</h2>
       <div class="modes-grid">
         <div class="mode-card featured">
-          <span class="tag">FASTEST · NO ROUTER NEEDED</span>
-          <span class="val">iPhone Personal Hotspot</span>
-          <p>Turn Mobile Data OFF, turn Personal Hotspot ON, connect Windows Wi‑Fi directly to your iPhone, and open the local URL.</p>
+          <span class="tag">FASTEST · iPHONE 12 → iPHONE 18</span>
+          <span class="val">5 GHz Personal Hotspot</span>
+          <p>Turn Mobile Data OFF, turn Personal Hotspot ON (with <em>Maximize Compatibility</em> OFF), connect Windows Wi‑Fi directly to your iPhone, and open the local URL.</p>
         </div>
         <div class="mode-card">
-          <span class="tag" style="color:var(--on-surface-variant)">HOME / STUDIO</span>
-          <span class="val">Local Wi‑Fi LAN</span>
-          <p>Connect both your iPhone and Windows PC to the same Wi‑Fi router — traffic stays strictly on the local subnet.</p>
+          <span class="tag" style="color:var(--on-surface-variant)">BEST FOR iPHONE 11 / SE &amp; HOME STUDIO</span>
+          <span class="val">5 GHz Local Wi‑Fi LAN</span>
+          <p>Connect both your iPhone and Windows PC to the same 5 GHz Wi‑Fi router — unlocks full Wi‑Fi 6 speed even on 2.4 GHz-Hotspot models.</p>
         </div>
         <div class="mode-card">
           <span class="tag" style="color:var(--on-surface-variant)">UNIVERSAL BROWSER FALLBACK</span>
           <span class="val">Store-Only ZIP64 Stream</span>
-          <p>Works in Firefox, Brave, Edge, or Chrome on plain HTTP with pre-computed <code>Content-Length</code> and 0 MB temp phone storage.</p>
+          <p>Works in Firefox, Brave, Edge, Safari, or Chrome on plain HTTP with pre-computed <code>Content-Length</code> and 0 MB temp phone storage.</p>
         </div>
       </div>
     </section>
@@ -621,7 +796,7 @@
     </div>
   </footer>
 
-  <!-- Download & Free Sideload Modal -->
+  <!-- Download & Model-Specific Sideload Modal -->
   <div id="downloadModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
@@ -643,20 +818,22 @@
           <span id="directIpaLabel">Download Beam.ipa</span>
         </a>
 
-        <ol class="step-list">
-          <li><strong>1. Get Sideloadly on Windows:</strong> Download <a href="https://sideloadly.io/" target="_blank" rel="noopener">Sideloadly</a> (free) and plug your iPhone into your PC once via USB.</li>
-          <li><strong>2. Drag <code>Beam.ipa</code> in:</strong> Sign with any free Apple ID — no paid Apple Developer account needed.</li>
-          <li><strong>3. Trust &amp; Beam Offline:</strong> On iPhone, open <strong>Settings → General → VPN &amp; Device Management → Trust</strong>, turn on <strong>Personal Hotspot</strong>, and open the local URL on your PC.</li>
-        </ol>
+        <div id="modalInstallGuideMount"></div>
 
         <p style="font-size:12px;color:var(--on-surface-variant)" id="modalReleaseNotes"></p>
       </div>
     </div>
   </div>
 
+  <script src="/beam/install-guide.js"></script>
   <script>
     (() => {
       'use strict';
+
+      if (window.NDLabsBeamGuide) {
+        window.NDLabsBeamGuide.mount(document.getElementById('pageInstallGuideMount'), { id: 'page', compact: false });
+        window.NDLabsBeamGuide.mount(document.getElementById('modalInstallGuideMount'), { id: 'modal', compact: true });
+      }
 
       const modal = document.getElementById('downloadModal');
       const openBtns = [document.getElementById('navDownloadBtn'), document.getElementById('heroDownloadBtn')];
@@ -674,37 +851,63 @@
         openModal();
       }
 
+      function finishReleaseBadge(fallbackText) {
+        const spin = document.getElementById('liveReleaseSpin');
+        const dot = document.getElementById('liveReleaseDot');
+        const pillTxt = document.getElementById('liveReleaseText');
+        if (spin) spin.style.display = 'none';
+        if (dot) dot.style.display = 'inline-block';
+        if (fallbackText && pillTxt) pillTxt.textContent = fallbackText;
+      }
+
       // Hydrate live version, status, banner, and IPA link from /beam/control.json
-      fetch('/beam/control.json?t=' + Date.now(), { cache: 'no-store' })
+      const ctrl = new AbortController();
+      const tmr = setTimeout(() => ctrl.abort(), 5000);
+      fetch('/beam/control.json?t=' + Date.now(), { cache: 'no-store', signal: ctrl.signal })
         .then((r) => r.ok ? r.json() : null)
         .then((cfg) => {
-          if (!cfg) return;
+          clearTimeout(tmr);
+          if (!cfg) {
+            finishReleaseBadge('Active Release');
+            return;
+          }
           const pill = document.getElementById('liveReleasePill');
-          const pillTxt = document.getElementById('liveReleaseText');
           const heroLbl = document.getElementById('heroDownloadLabel');
           const ipaBtn = document.getElementById('directIpaBtn');
           const ipaLbl = document.getElementById('directIpaLabel');
+          const inlineIpaBtn = document.getElementById('inlineIpaBtn');
+          const inlineIpaLbl = document.getElementById('inlineIpaLabel');
           const modalSub = document.getElementById('modalSubtitle');
           const notes = document.getElementById('modalReleaseNotes');
 
           const ver = cfg.latestVersion ? `v${cfg.latestVersion}` : '';
-          if (cfg.ipaDirectURL) ipaBtn.href = cfg.ipaDirectURL;
+          if (cfg.ipaDirectURL) {
+            ipaBtn.href = cfg.ipaDirectURL;
+            if (inlineIpaBtn) inlineIpaBtn.href = cfg.ipaDirectURL;
+          }
 
           if (cfg.status && cfg.status !== 'active') {
             pill.className = 'status-pill paused';
-            pillTxt.textContent = cfg.status === 'maintenance' ? 'Maintenance' : 'Release Paused';
+            finishReleaseBadge(cfg.status === 'maintenance' ? 'Maintenance' : 'Release Paused');
             document.getElementById('modalActiveBox').style.display = 'none';
             const box = document.getElementById('modalDeactivatedBox');
             box.style.display = 'block';
             box.textContent = (cfg.deactivationTitle ? cfg.deactivationTitle + ' — ' : '') +
               (cfg.deactivationMessage || 'Downloads are temporarily paused by ND Labs.');
+            if (inlineIpaBtn) {
+              inlineIpaBtn.removeAttribute('href');
+              inlineIpaBtn.style.opacity = '0.5';
+              inlineIpaBtn.style.pointerEvents = 'none';
+              if (inlineIpaLbl) inlineIpaLbl.textContent = 'Downloads Paused by ND Labs';
+            }
             return;
           }
 
-          pillTxt.textContent = ver ? `Live Release ${ver}` : 'Active Release';
+          finishReleaseBadge(ver ? `Live Release ${ver}` : 'Active Release');
           if (ver) {
             heroLbl.textContent = `Download Beam ${ver} (.ipa)`;
             ipaLbl.textContent = `Download Beam.ipa (${ver})`;
+            if (inlineIpaLbl) inlineIpaLbl.textContent = `Download Beam.ipa (${ver})`;
             modalSub.textContent = `Product of ND Labs · Release ${ver}`;
           }
           if (cfg.releaseNotes) {
@@ -716,7 +919,10 @@
             hb.textContent = cfg.bannerMessage;
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          clearTimeout(tmr);
+          finishReleaseBadge('Active Release');
+        });
     })();
   </script>
 </body>

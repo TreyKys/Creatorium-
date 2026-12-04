@@ -4,13 +4,13 @@
   "publisher": "Product of ND Labs",
   "status": "active",
   "minSupportedVersion": "1.0.0",
-  "latestVersion": "1.1.0",
+  "latestVersion": "1.2.0",
   "forceUpdate": false,
   "downloadURL": "https://neurodevlabs.cloud/beam/#download",
   "ipaDirectURL": "https://github.com/TreyKys/beam/releases/latest/download/Beam.ipa",
-  "releaseNotes": "Carbon & Neon Green UI, live PhotoKit indexing telemetry, Copy Only default + Verified Space Cleanup, and ND Labs remote control.",
+  "releaseNotes": "Serialized HTTP/1.1 keep-alive streaming, non-blocking PhotoKit thumbnail delivery, Limited Photo Library picker support, Sideloadly Keychain TLS hardening, and 37-model iPhone 11–18 setup guide.",
   "bannerMessage": "",
   "deactivationTitle": "Beam Release Paused by ND Labs",
   "deactivationMessage": "Download the latest verified build from neurodevlabs.cloud/beam.",
-  "updatedAt": "2026-12-03T13:55:00Z"
+  "updatedAt": "2026-12-04T09:50:00Z"
 }

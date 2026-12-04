@@ -763,12 +763,14 @@ a:hover { text-decoration-color: var(--ink-0); }
 
 .beam-modal__card {
   width: 100%;
-  max-width: 540px;
+  max-width: 660px;
+  max-height: 88vh;
+  overflow-y: auto;
   background: #141417;
   color: #FFFFFF;
   border: 1px solid #2E2E36;
   border-radius: 12px;
-  padding: 1.6rem;
+  padding: 1.5rem;
   box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
 }
 .beam-modal__head {
@@ -776,7 +778,7 @@ a:hover { text-decoration-color: var(--ink-0); }
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.1rem;
 }
 .beam-modal__head h3 {
   font-family: var(--font-display);
@@ -806,27 +808,6 @@ a:hover { text-decoration-color: var(--ink-0); }
   line-height: 1;
   cursor: pointer;
 }
-.beam-modal__steps {
-  list-style: none;
-  display: grid;
-  gap: 0.65rem;
-}
-.beam-modal__steps li {
-  background: #18181C;
-  border: 1px solid #2E2E36;
-  border-radius: 8px;
-  padding: 0.75rem 0.9rem;
-  font-size: 0.88rem;
-  color: #A1A1AA;
-}
-.beam-modal__steps li strong { color: #FFFFFF; }
-.beam-modal__steps li a { color: #39FF14; }
-.beam-modal__steps li code {
-  color: #FFFFFF;
-  background: #27272E;
-  padding: 0.08em 0.35em;
-  border-radius: 4px;
-}
 .beam-modal__paused {
   padding: 0.9rem 1rem;
   border-radius: 8px;
@@ -834,6 +815,126 @@ a:hover { text-decoration-color: var(--ink-0); }
   border: 1px solid #F87171;
   color: #FFFFFF;
   font-size: 0.9rem;
+}
+
+/* Shared Beam Model-Specific Installation Guide inside Homepage Modal */
+.beam-guide {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.beam-guide__selector-box {
+  background: #18181C;
+  border: 1px solid #2E2E36;
+  border-radius: 8px;
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.beam-guide__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #39FF14;
+}
+.beam-guide__count {
+  color: #A1A1AA;
+  background: #27272E;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+}
+.beam-guide__select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #141417;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2339FF14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  border: 1px solid #39FF14;
+  border-radius: 6px;
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.65rem 2.3rem 0.65rem 0.8rem;
+  cursor: pointer;
+  outline: none;
+}
+.beam-guide__select optgroup {
+  background: #141417;
+  color: #39FF14;
+  font-weight: 700;
+}
+.beam-guide__select option {
+  background: #18181C;
+  color: #FFFFFF;
+  font-weight: 500;
+}
+.beam-guide__specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.45rem;
+}
+.beam-spec-chip {
+  background: #141417;
+  border: 1px solid #2E2E36;
+  border-radius: 6px;
+  padding: 0.45rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.beam-spec-chip .k {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: #A1A1AA;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.beam-spec-chip .v {
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #FFFFFF;
+}
+.beam-spec-chip .v.neon { color: #39FF14; }
+.beam-guide__model-note {
+  font-size: 0.78rem;
+  color: #A1A1AA;
+  border-left: 2px solid #39FF14;
+  padding-left: 0.6rem;
+  margin: 0;
+}
+.beam-guide__steps {
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+.beam-guide__steps li {
+  background: #18181C;
+  border: 1px solid #2E2E36;
+  border-radius: 8px;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: #A1A1AA;
+}
+.beam-guide__steps li strong { color: #FFFFFF; }
+.beam-guide__steps li a { color: #39FF14; text-decoration: underline; }
+.beam-guide__steps li code {
+  color: #FFFFFF;
+  background: #27272E;
+  padding: 0.08em 0.35em;
+  border-radius: 4px;
 }
 
 @media (max-width: 900px) {
