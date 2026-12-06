@@ -1,8 +1,7 @@
 /* ==========================================================================
-   Beam — Researched iPhone 11 → iPhone 18 Sideload & Offline Setup Engine
+   Beam — Minimalist iPhone 11 → iPhone 18 Setup Guide Engine
    Product of ND Labs (NeuroDev Labs · neurodevlabs.cloud)
-   Covers all 37 iPhone variants (2019–2026), Windows driver prerequisites,
-   post-install Developer Mode visibility order, and per-radio 5 GHz tuning.
+   Covers all 37 iPhone variants (2019–2026) with concise, scannable steps.
    ========================================================================== */
 (function () {
   "use strict";
@@ -13,78 +12,78 @@
     {
       group: "iPhone 18 Series & Foldable (2026)",
       models: [
-        { id: "iphone-18-pro-max", name: "iPhone 18 Pro Max", port: "usb-c-10g", hotspot5g: true, wifiSpec: "Wi-Fi 7 (Apple C2)", speed: "60–85 MB/s", ios: "iOS 26 / iOS 27", note: "Sustained vapor-chamber cooling keeps 5 GHz Hotspot unthrottled across 100+ GB 4K ProRes libraries." },
-        { id: "iphone-18-pro", name: "iPhone 18 Pro", port: "usb-c-10g", hotspot5g: true, wifiSpec: "Wi-Fi 7 (Apple C2)", speed: "60–85 MB/s", ios: "iOS 26 / iOS 27", note: "Streams raw 48MP ProRAW (.DNG) and 4K ProRes (.MOV) chunks with flat ~3 MB RAM usage." },
-        { id: "iphone-duo", name: "iPhone Duo (Foldable)", port: "usb-c-10g", hotspot5g: true, wifiSpec: "Wi-Fi 7 (Apple C2)", speed: "55–80 MB/s", ios: "iOS 26 / iOS 27", note: "Works folded or unfolded; AwakeGuardian keeps the local radio active even if you lock the display." },
-        { id: "iphone-18-plus", name: "iPhone 18 Plus", port: "usb-c-2", hotspot5g: true, wifiSpec: "Wi-Fi 7", speed: "55–80 MB/s", ios: "iOS 26 / iOS 27", note: "USB-C port runs at USB 2.0 (480 Mbps), making Beam's 5 GHz Wi-Fi 7 link faster than a cable." },
-        { id: "iphone-18", name: "iPhone 18", port: "usb-c-2", hotspot5g: true, wifiSpec: "Wi-Fi 7", speed: "55–80 MB/s", ios: "iOS 26 / iOS 27", note: "USB-C port runs at USB 2.0 (480 Mbps) — wireless 5 GHz Hotspot outperforms MTP USB cables." },
-        { id: "iphone-18e", name: "iPhone 18e", port: "usb-c-2", hotspot5g: true, wifiSpec: "Wi-Fi 6E / 5 GHz", speed: "50–70 MB/s", ios: "iOS 26 / iOS 27", note: "Keep 'Maximize Compatibility' OFF in Personal Hotspot settings for full 5 GHz throughput." }
+        { id: "iphone-18-pro-max", name: "iPhone 18 Pro Max", port: "usb-c", hotspot5g: true, speed: "60–85 MB/s", tip: "Sustained cooling keeps 5 GHz Hotspot fast on 100+ GB 4K libraries." },
+        { id: "iphone-18-pro", name: "iPhone 18 Pro", port: "usb-c", hotspot5g: true, speed: "60–85 MB/s", tip: "Transfers raw 48MP ProRAW and 4K ProRes without compression." },
+        { id: "iphone-duo", name: "iPhone Duo (Foldable)", port: "usb-c", hotspot5g: true, speed: "55–80 MB/s", tip: "Works folded or open; stays active even if the screen dims." },
+        { id: "iphone-18-plus", name: "iPhone 18 Plus", port: "usb-c", hotspot5g: true, speed: "55–80 MB/s", tip: "5 GHz Hotspot is faster than its USB 2.0 cable speed." },
+        { id: "iphone-18", name: "iPhone 18", port: "usb-c", hotspot5g: true, speed: "55–80 MB/s", tip: "5 GHz Hotspot avoids Windows USB cable dropouts." },
+        { id: "iphone-18e", name: "iPhone 18e", port: "usb-c", hotspot5g: true, speed: "50–70 MB/s", tip: "Keep 'Maximize Compatibility' off in Hotspot settings for 5 GHz." }
       ]
     },
     {
       group: "iPhone 17 Series & iPhone Air (2025–2026)",
       models: [
-        { id: "iphone-17-pro-max", name: "iPhone 17 Pro Max", port: "usb-c-10g", hotspot5g: true, wifiSpec: "Wi-Fi 7 (Apple N1)", speed: "55–80 MB/s", ios: "iOS 19 / 26+", note: "Vapor-chamber thermal architecture prevents Hotspot throttling on multi-hour 4K video dumps." },
-        { id: "iphone-17-pro", name: "iPhone 17 Pro", port: "usb-c-10g", hotspot5g: true, wifiSpec: "Wi-Fi 7 (Apple N1)", speed: "55–80 MB/s", ios: "iOS 19 / 26+", note: "Full ProRAW + ProRes original fidelity with paired Live Photo HEIC + MOV export." },
-        { id: "iphone-air", name: "iPhone Air (17 Air)", port: "usb-c-2", hotspot5g: true, wifiSpec: "Wi-Fi 7 (Apple N1 / C1X)", speed: "50–75 MB/s", ios: "iOS 19 / 26+", note: "Ultra-thin titanium frame tip: slip off thick cases during 80+ GB transfers for peak 5 GHz throughput." },
-        { id: "iphone-17", name: "iPhone 17", port: "usb-c-2", hotspot5g: true, wifiSpec: "Wi-Fi 7 (Apple N1)", speed: "50–75 MB/s", ios: "iOS 19 / 26+", note: "USB-C port is USB 2.0; Beam's 4-stream 5 GHz Hotspot bypasses Windows Explorer MTP hangs." },
-        { id: "iphone-17e", name: "iPhone 17e", port: "usb-c-2", hotspot5g: true, wifiSpec: "Wi-Fi 6 / 5 GHz", speed: "45–65 MB/s", ios: "iOS 19 / 26+", note: "Keep 'Maximize Compatibility' OFF in Personal Hotspot settings for full 5 GHz speed." }
+        { id: "iphone-17-pro-max", name: "iPhone 17 Pro Max", port: "usb-c", hotspot5g: true, speed: "55–80 MB/s", tip: "Vapor-chamber cooling prevents Hotspot slowdowns on long 4K transfers." },
+        { id: "iphone-17-pro", name: "iPhone 17 Pro", port: "usb-c", hotspot5g: true, speed: "55–80 MB/s", tip: "Keeps ProRAW, ProRes, and Live Photo pairs completely intact." },
+        { id: "iphone-air", name: "iPhone Air (17 Air)", port: "usb-c", hotspot5g: true, speed: "50–75 MB/s", tip: "Remove thick cases during 80+ GB transfers to keep 5 GHz speeds high." },
+        { id: "iphone-17", name: "iPhone 17", port: "usb-c", hotspot5g: true, speed: "50–75 MB/s", tip: "Wireless 5 GHz Hotspot outpaces its USB 2.0 port." },
+        { id: "iphone-17e", name: "iPhone 17e", port: "usb-c", hotspot5g: true, speed: "45–65 MB/s", tip: "Keep 'Maximize Compatibility' off in Hotspot settings for 5 GHz." }
       ]
     },
     {
       group: "iPhone 16 Series (2024–2025)",
       models: [
-        { id: "iphone-16-pro-max", name: "iPhone 16 Pro Max", port: "usb-c-10g", hotspot5g: true, wifiSpec: "Wi-Fi 7", speed: "55–80 MB/s", ios: "iOS 18 – iOS 27", note: "Handles massive 4K120 Dolby Vision & ProRes MOV originals with zero temp storage on phone." },
-        { id: "iphone-16-pro", name: "iPhone 16 Pro", port: "usb-c-10g", hotspot5g: true, wifiSpec: "Wi-Fi 7", speed: "55–80 MB/s", ios: "iOS 18 – iOS 27", note: "Handles 4K120 Dolby Vision & 48MP ProRAW with atomic Windows disk verification." },
-        { id: "iphone-16-plus", name: "iPhone 16 Plus", port: "usb-c-2", hotspot5g: true, wifiSpec: "Wi-Fi 7", speed: "50–75 MB/s", ios: "iOS 18 – iOS 27", note: "USB-C port is capped at USB 2.0 (480 Mbps) — 5 GHz Personal Hotspot is cleaner and faster." },
-        { id: "iphone-16", name: "iPhone 16", port: "usb-c-2", hotspot5g: true, wifiSpec: "Wi-Fi 7", speed: "50–75 MB/s", ios: "iOS 18 – iOS 27", note: "USB-C port is capped at USB 2.0 (480 Mbps) — 5 GHz Personal Hotspot avoids MTP disconnects." },
-        { id: "iphone-16e", name: "iPhone 16e", port: "usb-c-2", hotspot5g: true, wifiSpec: "Wi-Fi 6 (Apple C1)", speed: "45–65 MB/s", ios: "iOS 18.3 – iOS 27", note: "Apple C1 power efficiency keeps battery drain minimal during 70+ GB wireless transfers." }
+        { id: "iphone-16-pro-max", name: "iPhone 16 Pro Max", port: "usb-c", hotspot5g: true, speed: "55–80 MB/s", tip: "Streams 4K120 video originals with zero temp storage on phone." },
+        { id: "iphone-16-pro", name: "iPhone 16 Pro", port: "usb-c", hotspot5g: true, speed: "55–80 MB/s", tip: "Streams 4K120 video and 48MP ProRAW directly to Windows folders." },
+        { id: "iphone-16-plus", name: "iPhone 16 Plus", port: "usb-c", hotspot5g: true, speed: "50–75 MB/s", tip: "5 GHz Hotspot is faster and more reliable than USB 2.0 cables." },
+        { id: "iphone-16", name: "iPhone 16", port: "usb-c", hotspot5g: true, speed: "50–75 MB/s", tip: "5 GHz Hotspot bypasses Windows Explorer cable disconnects." },
+        { id: "iphone-16e", name: "iPhone 16e", port: "usb-c", hotspot5g: true, speed: "45–65 MB/s", tip: "Apple C1 chip keeps battery drain low during large transfers." }
       ]
     },
     {
       group: "iPhone 15 Series (2023)",
       models: [
-        { id: "iphone-15-pro-max", name: "iPhone 15 Pro Max", port: "usb-c-10g", hotspot5g: true, wifiSpec: "Wi-Fi 6E", speed: "50–75 MB/s", ios: "iOS 17 – iOS 27", note: "Supports Log / ProRes 4K MOV and 48MP HEIF Max / ProRAW without transcoding." },
-        { id: "iphone-15-pro", name: "iPhone 15 Pro", port: "usb-c-10g", hotspot5g: true, wifiSpec: "Wi-Fi 6E", speed: "50–75 MB/s", ios: "iOS 17 – iOS 27", note: "Supports Log / ProRes 4K MOV and 48MP HEIF Max / ProRAW without transcoding." },
-        { id: "iphone-15-plus", name: "iPhone 15 Plus", port: "usb-c-2", hotspot5g: true, wifiSpec: "Wi-Fi 6", speed: "45–65 MB/s", ios: "iOS 17 – iOS 27", note: "First USB-C generation; keep 'Maximize Compatibility' OFF in Hotspot for 5 GHz link." },
-        { id: "iphone-15", name: "iPhone 15", port: "usb-c-2", hotspot5g: true, wifiSpec: "Wi-Fi 6", speed: "45–65 MB/s", ios: "iOS 17 – iOS 27", note: "First USB-C generation; keep 'Maximize Compatibility' OFF in Hotspot for 5 GHz link." }
+        { id: "iphone-15-pro-max", name: "iPhone 15 Pro Max", port: "usb-c", hotspot5g: true, speed: "50–75 MB/s", tip: "Handles ProRes 4K MOV and 48MP ProRAW with zero quality loss." },
+        { id: "iphone-15-pro", name: "iPhone 15 Pro", port: "usb-c", hotspot5g: true, speed: "50–75 MB/s", tip: "Handles ProRes 4K MOV and 48MP ProRAW with zero quality loss." },
+        { id: "iphone-15-plus", name: "iPhone 15 Plus", port: "usb-c", hotspot5g: true, speed: "45–65 MB/s", tip: "Leave 'Maximize Compatibility' off in Hotspot settings for 5 GHz." },
+        { id: "iphone-15", name: "iPhone 15", port: "usb-c", hotspot5g: true, speed: "45–65 MB/s", tip: "Leave 'Maximize Compatibility' off in Hotspot settings for 5 GHz." }
       ]
     },
     {
       group: "iPhone 14 Series (2022)",
       models: [
-        { id: "iphone-14-pro-max", name: "iPhone 14 Pro Max", port: "lightning", hotspot5g: true, wifiSpec: "Wi-Fi 6 (2x2 MIMO)", speed: "45–65 MB/s", ios: "iOS 16 – iOS 27", note: "Lightning port is capped at slow USB 2.0 — Beam's 5 GHz Hotspot is dramatically faster and never drops on 48MP ProRAW files." },
-        { id: "iphone-14-pro", name: "iPhone 14 Pro", port: "lightning", hotspot5g: true, wifiSpec: "Wi-Fi 6 (2x2 MIMO)", speed: "45–65 MB/s", ios: "iOS 16 – iOS 27", note: "Bypasses Lightning's USB 2.0 bottleneck and Windows Explorer 'device unreachable' crashes." },
-        { id: "iphone-14-plus", name: "iPhone 14 Plus", port: "lightning", hotspot5g: true, wifiSpec: "Wi-Fi 6 (2x2 MIMO)", speed: "45–65 MB/s", ios: "iOS 16 – iOS 27", note: "Last Lightning generation — pair once via Lightning cable, then beam wirelessly at 5 GHz." },
-        { id: "iphone-14", name: "iPhone 14", port: "lightning", hotspot5g: true, wifiSpec: "Wi-Fi 6 (2x2 MIMO)", speed: "45–65 MB/s", ios: "iOS 16 – iOS 27", note: "Last Lightning generation — pair once via Lightning cable, then beam wirelessly at 5 GHz." }
+        { id: "iphone-14-pro-max", name: "iPhone 14 Pro Max", port: "lightning", hotspot5g: true, speed: "45–65 MB/s", tip: "Pairs once via Lightning cable, then transfers wirelessly at 5 GHz." },
+        { id: "iphone-14-pro", name: "iPhone 14 Pro", port: "lightning", hotspot5g: true, speed: "45–65 MB/s", tip: "Pairs once via Lightning cable, then transfers wirelessly at 5 GHz." },
+        { id: "iphone-14-plus", name: "iPhone 14 Plus", port: "lightning", hotspot5g: true, speed: "45–65 MB/s", tip: "Last Lightning generation — 5 GHz Hotspot beats Lightning cable speeds." },
+        { id: "iphone-14", name: "iPhone 14", port: "lightning", hotspot5g: true, speed: "45–65 MB/s", tip: "Last Lightning generation — 5 GHz Hotspot beats Lightning cable speeds." }
       ]
     },
     {
       group: "iPhone 13 Series & SE 3rd Gen (2021–2022)",
       models: [
-        { id: "iphone-13-pro-max", name: "iPhone 13 Pro Max", port: "lightning", hotspot5g: true, wifiSpec: "Wi-Fi 6", speed: "45–65 MB/s", ios: "iOS 16 – iOS 27", note: "Ideal for multi-GB ProRes 4K videos that crash Windows Photos import over Lightning." },
-        { id: "iphone-13-pro", name: "iPhone 13 Pro", port: "lightning", hotspot5g: true, wifiSpec: "Wi-Fi 6", speed: "45–65 MB/s", ios: "iOS 16 – iOS 27", note: "Ideal for multi-GB ProRes 4K videos that crash Windows Photos import over Lightning." },
-        { id: "iphone-13", name: "iPhone 13", port: "lightning", hotspot5g: true, wifiSpec: "Wi-Fi 6", speed: "40–60 MB/s", ios: "iOS 16 – iOS 27", note: "Make sure 'Maximize Compatibility' is OFF in Personal Hotspot so 5 GHz stays enabled." },
-        { id: "iphone-13-mini", name: "iPhone 13 mini", port: "lightning", hotspot5g: true, wifiSpec: "Wi-Fi 6", speed: "40–60 MB/s", ios: "iOS 16 – iOS 27", note: "Compact battery tip: keep iPhone 13 mini plugged into power for 60+ GB transfers." },
-        { id: "iphone-se-3", name: "iPhone SE (3rd generation, 2022)", port: "lightning", hotspot5g: false, wifiSpec: "Wi-Fi 6 (LAN) / 2.4 GHz Hotspot", speed: "35–55 MB/s (5 GHz LAN) · ~20 MB/s (Hotspot)", ios: "iOS 16 – iOS 27", note: "Personal Hotspot on SE (3rd Gen) uses 2.4 GHz; connecting both devices to a 5 GHz Wi-Fi router doubles transfer speed." }
+        { id: "iphone-13-pro-max", name: "iPhone 13 Pro Max", port: "lightning", hotspot5g: true, speed: "45–65 MB/s", tip: "Moves multi-GB ProRes videos that normally crash Windows cable import." },
+        { id: "iphone-13-pro", name: "iPhone 13 Pro", port: "lightning", hotspot5g: true, speed: "45–65 MB/s", tip: "Moves multi-GB ProRes videos that normally crash Windows cable import." },
+        { id: "iphone-13", name: "iPhone 13", port: "lightning", hotspot5g: true, speed: "40–60 MB/s", tip: "Keep 'Maximize Compatibility' off in Hotspot settings for 5 GHz." },
+        { id: "iphone-13-mini", name: "iPhone 13 mini", port: "lightning", hotspot5g: true, speed: "40–60 MB/s", tip: "Plug into a charger when moving 50+ GB libraries." },
+        { id: "iphone-se-3", name: "iPhone SE (3rd generation, 2022)", port: "lightning", hotspot5g: false, speed: "35–55 MB/s", tip: "Hotspot on SE is 2.4 GHz — use a 5 GHz home Wi-Fi router for 2x speed." }
       ]
     },
     {
       group: "iPhone 12 Series (2020)",
       models: [
-        { id: "iphone-12-pro-max", name: "iPhone 12 Pro Max", port: "lightning", hotspot5g: true, wifiSpec: "Wi-Fi 6", speed: "40–60 MB/s", ios: "iOS 16 – iOS 27", note: "First iPhone lineup with 5 GHz Personal Hotspot — leave 'Maximize Compatibility' OFF." },
-        { id: "iphone-12-pro", name: "iPhone 12 Pro", port: "lightning", hotspot5g: true, wifiSpec: "Wi-Fi 6", speed: "40–60 MB/s", ios: "iOS 16 – iOS 27", note: "Exports unmodified Apple ProRAW (.DNG) + Dolby Vision HDR MOV originals." },
-        { id: "iphone-12", name: "iPhone 12", port: "lightning", hotspot5g: true, wifiSpec: "Wi-Fi 6", speed: "40–60 MB/s", ios: "iOS 16 – iOS 27", note: "Turn 'Maximize Compatibility' OFF in Settings → Personal Hotspot to unlock 5 GHz mode." },
-        { id: "iphone-12-mini", name: "iPhone 12 mini", port: "lightning", hotspot5g: true, wifiSpec: "Wi-Fi 6", speed: "40–60 MB/s", ios: "iOS 16 – iOS 27", note: "Compact battery tip: connect to a charger while beaming large 50+ GB camera rolls." }
+        { id: "iphone-12-pro-max", name: "iPhone 12 Pro Max", port: "lightning", hotspot5g: true, speed: "40–60 MB/s", tip: "First iPhone lineup with 5 GHz Hotspot — keep 'Maximize Compatibility' off." },
+        { id: "iphone-12-pro", name: "iPhone 12 Pro", port: "lightning", hotspot5g: true, speed: "40–60 MB/s", tip: "Transfers Apple ProRAW and Dolby Vision HDR videos untouched." },
+        { id: "iphone-12", name: "iPhone 12", port: "lightning", hotspot5g: true, speed: "40–60 MB/s", tip: "Turn 'Maximize Compatibility' off in Personal Hotspot for 5 GHz." },
+        { id: "iphone-12-mini", name: "iPhone 12 mini", port: "lightning", hotspot5g: true, speed: "40–60 MB/s", tip: "Keep connected to power during large 50+ GB transfers." }
       ]
     },
     {
       group: "iPhone 11 Series & SE 2nd Gen (2019–2020)",
       models: [
-        { id: "iphone-11-pro-max", name: "iPhone 11 Pro Max", port: "lightning", hotspot5g: false, wifiSpec: "Wi-Fi 6 (LAN) / 2.4 GHz Hotspot", speed: "35–55 MB/s (5 GHz LAN) · 18–26 MB/s (Hotspot)", ios: "iOS 16 – iOS 27", note: "iPhone 11 series Personal Hotspot broadcasts on 2.4 GHz only — use a 5 GHz Wi-Fi router when available for 2.5x faster Wi-Fi 6 speeds!" },
-        { id: "iphone-11-pro", name: "iPhone 11 Pro", port: "lightning", hotspot5g: false, wifiSpec: "Wi-Fi 6 (LAN) / 2.4 GHz Hotspot", speed: "35–55 MB/s (5 GHz LAN) · 18–26 MB/s (Hotspot)", ios: "iOS 16 – iOS 27", note: "Requires iOS 16.0 or newer (check Settings → General → About). Use 5 GHz home Wi-Fi for fastest throughput, or Hotspot anywhere." },
-        { id: "iphone-11", name: "iPhone 11", port: "lightning", hotspot5g: false, wifiSpec: "Wi-Fi 6 (LAN) / 2.4 GHz Hotspot", speed: "35–55 MB/s (5 GHz LAN) · 18–26 MB/s (Hotspot)", ios: "iOS 16 – iOS 27", note: "Requires iOS 16.0+. Personal Hotspot runs on 2.4 GHz; joining the same 5 GHz Wi-Fi router unlocks full Wi-Fi 6 speed." },
-        { id: "iphone-se-2", name: "iPhone SE (2nd generation, 2020)", port: "lightning", hotspot5g: false, wifiSpec: "Wi-Fi 6 (LAN) / 2.4 GHz Hotspot", speed: "35–50 MB/s (5 GHz LAN) · 18–25 MB/s (Hotspot)", ios: "iOS 16 – iOS 27", note: "Requires iOS 16.0+. Connect to power and join a 5 GHz Wi-Fi router (or Personal Hotspot on the go) to transfer cleanly." }
+        { id: "iphone-11-pro-max", name: "iPhone 11 Pro Max", port: "lightning", hotspot5g: false, speed: "35–55 MB/s", tip: "Requires iOS 16+. Join a 5 GHz Wi-Fi router for fastest Wi-Fi 6 speed." },
+        { id: "iphone-11-pro", name: "iPhone 11 Pro", port: "lightning", hotspot5g: false, speed: "35–55 MB/s", tip: "Requires iOS 16+. Join a 5 GHz Wi-Fi router for fastest Wi-Fi 6 speed." },
+        { id: "iphone-11", name: "iPhone 11", port: "lightning", hotspot5g: false, speed: "35–55 MB/s", tip: "Requires iOS 16+. Join a 5 GHz Wi-Fi router for fastest Wi-Fi 6 speed." },
+        { id: "iphone-se-2", name: "iPhone SE (2nd generation, 2020)", port: "lightning", hotspot5g: false, speed: "35–50 MB/s", tip: "Requires iOS 16+. Connect to power and join a 5 GHz Wi-Fi router." }
       ]
     }
   ];
@@ -110,33 +109,24 @@
     } catch (_) {}
   }
 
-  function cableLabel(port) {
-    if (port === "lightning") {
-      return "Lightning-to-USB Data Cable";
-    }
-    return "USB-C Data Cable (USB-C to USB-C or USB-A)";
-  }
-
-  function cableWarning(port, modelName) {
-    if (port === "lightning") {
-      return "Plug your <strong>" + modelName + "</strong> into your Windows PC using a genuine <strong>Lightning-to-USB data cable</strong> (cheap power-bank cables often omit data pins and won't appear in Sideloadly).";
-    }
-    return "Plug your <strong>" + modelName + "</strong> into your Windows PC using a <strong>USB-C data-capable cable</strong> (some braided charging-only cables lack USB data lines — verify your iPhone shows up in iTunes).";
+  function cableShort(port) {
+    return port === "lightning" ? "Lightning data cable" : "USB-C data cable";
   }
 
   function radioStepHTML(model) {
     if (model.hotspot5g) {
       return (
-        "<strong>6. Tune 5 GHz Offline Radio &amp; Start Beam (" + model.speed + "):</strong> " +
-        "On your <strong>" + model.name + "</strong>, open <strong>Settings &rarr; Personal Hotspot</strong>, turn <strong>Allow Others to Join ON</strong>, and verify <strong>Maximize Compatibility</strong> is turned <strong>OFF</strong> (leaving it ON forces slow 2.4 GHz instead of fast 5 GHz). " +
-        "You can switch <strong>Mobile Data OFF</strong> so 0 KB of internet is used. Connect your Windows PC Wi&#8209;Fi to your iPhone, open <strong>Beam</strong>, tap <strong>Allow Full Access</strong> when Photos prompts, and open the local URL (e.g. <code>http://172.20.10.1:8080</code>) in <strong>Microsoft Edge</strong> or <strong>Google Chrome</strong>."
+        "<span class=\"step-num\">06</span>" +
+        "<div><strong>Beam offline over 5 GHz Hotspot</strong><p>" +
+        "In <strong>Settings &rarr; Personal Hotspot</strong>, turn Hotspot <strong>On</strong> and switch <strong>Maximize Compatibility Off</strong> (Mobile Data can stay off). Connect your PC, open Beam &rarr; <strong>Allow Full Access</strong>, and open the shown link in Edge or Chrome." +
+        "</p></div>"
       );
     }
     return (
-      "<strong>6. Fastest Offline Radio Setup for " + model.name + ":</strong> " +
-      "<em>Hardware insight:</em> Apple's Personal Hotspot on <strong>" + model.name + "</strong> broadcasts on <strong>2.4 GHz only</strong> (~20 MB/s). " +
-      "For <strong>2&times;&ndash;3&times; faster Wi&#8209;Fi 6 speeds (35&ndash;55 MB/s)</strong> at home or studio, connect both your <strong>" + model.name + "</strong> and Windows PC to the <strong>5 GHz band of the same Wi&#8209;Fi router</strong> (no internet plan required). " +
-      "Away from a router? Turn <strong>Mobile Data OFF</strong> and <strong>Personal Hotspot ON</strong>, connect your PC directly, open <strong>Beam &rarr; Allow Full Access</strong>, and open the local URL in <strong>Microsoft Edge</strong> or <strong>Google Chrome</strong>."
+      "<span class=\"step-num\">06</span>" +
+      "<div><strong>Connect &amp; beam offline</strong><p>" +
+      "<strong>" + model.name + "</strong> Hotspot uses 2.4 GHz (~20 MB/s) &mdash; for 2.5&times; faster speed, connect both devices to the same <strong>5 GHz Wi&#8209;Fi router</strong> (or Hotspot anywhere). Open Beam &rarr; <strong>Allow Full Access</strong>, then open the link in Edge or Chrome." +
+      "</p></div>"
     );
   }
 
@@ -152,19 +142,16 @@
 
     return (
       '<div class="beam-guide" data-guide-instance="' + instanceId + '">' +
-        '<div class="beam-guide__selector-box">' +
-          '<label class="beam-guide__label" for="beamModelSelect-' + instanceId + '">' +
-            '<span>SELECT YOUR EXACT iPHONE MODEL (iPHONE 11 &rarr; iPHONE 18)</span>' +
-            '<span class="beam-guide__count">37 Models Supported</span>' +
-          '</label>' +
-          '<div class="beam-guide__select-wrap">' +
+        '<div class="beam-guide__bar">' +
+          '<div class="beam-guide__field">' +
+            '<label class="beam-guide__label" for="beamModelSelect-' + instanceId + '">Your iPhone model</label>' +
             '<select id="beamModelSelect-' + instanceId + '" class="beam-guide__select" data-beam-model-select>' +
               optionsHTML +
             '</select>' +
           '</div>' +
-          '<div class="beam-guide__specs" data-beam-specs></div>' +
-          '<p class="beam-guide__model-note" data-beam-model-note></p>' +
+          '<div class="beam-guide__pills" data-beam-specs></div>' +
         '</div>' +
+        '<p class="beam-guide__tip" data-beam-model-note></p>' +
         '<ol class="beam-guide__steps' + (compact ? ' beam-guide__steps--compact' : '') + '" data-beam-steps></ol>' +
       '</div>'
     );
@@ -178,46 +165,51 @@
     var specsEl = root.querySelector("[data-beam-specs]");
     if (specsEl) {
       specsEl.innerHTML =
-        '<div class="beam-spec-chip"><span class="k">Step 2 Cable</span><span class="v">' + cableLabel(model.port) + '</span></div>' +
-        '<div class="beam-spec-chip"><span class="k">Best Radio Mode</span><span class="v">' + (model.hotspot5g ? '5 GHz Personal Hotspot' : '5 GHz Router / Hotspot') + '</span></div>' +
-        '<div class="beam-spec-chip"><span class="k">Real-World Speed</span><span class="v neon">' + model.speed + '</span></div>' +
-        '<div class="beam-spec-chip"><span class="k">OS Requirement</span><span class="v">' + model.ios + ' (iOS 16+)</span></div>';
+        '<span class="beam-pill">' + cableShort(model.port) + '</span>' +
+        '<span class="beam-pill">' + (model.hotspot5g ? "5 GHz Hotspot" : "5 GHz Wi-Fi / Hotspot") + '</span>' +
+        '<span class="beam-pill beam-pill--live">' + model.speed + '</span>';
     }
 
     var noteEl = root.querySelector("[data-beam-model-note]");
     if (noteEl) {
-      noteEl.textContent = model.name + " hardware note: " + model.note;
+      noteEl.textContent = model.tip;
     }
 
     var stepsEl = root.querySelector("[data-beam-steps]");
     if (stepsEl) {
       stepsEl.innerHTML =
         '<li>' +
-          '<strong>1. Prepare Windows (Non-Microsoft-Store Drivers Required):</strong> ' +
-          'If you installed iTunes or iCloud from the <em>Microsoft Store</em>, uninstall them first — Store sandboxing blocks USB signing drivers. ' +
-          'Install Apple\'s standalone Win64 <a href="https://www.apple.com/itunes/download/win64" target="_blank" rel="noopener">iTunes (64-bit)</a>, ' +
-          'standalone <a href="https://updates.cdn-apple.com/2020/windows/001-39935-20200911-1A70AA56-F448-11EA-8CC0-99D41950005E/iCloudSetup.exe" target="_blank" rel="noopener">iCloud for Windows</a>, ' +
-          'and <a href="https://sideloadly.io/" target="_blank" rel="noopener">Sideloadly</a>. Sign into iCloud once on Windows and leave it open.' +
+          '<span class="step-num">01</span>' +
+          '<div><strong>Install Windows drivers &amp; Sideloadly</strong><p>' +
+          'Remove Microsoft Store iTunes/iCloud if installed, then install Apple\'s standalone ' +
+          '<a href="https://www.apple.com/itunes/download/win64" target="_blank" rel="noopener">iTunes</a>, ' +
+          '<a href="https://updates.cdn-apple.com/2020/windows/001-39935-20200911-1A70AA56-F448-11EA-8CC0-99D41950005E/iCloudSetup.exe" target="_blank" rel="noopener">iCloud</a>, and ' +
+          '<a href="https://sideloadly.io/" target="_blank" rel="noopener">Sideloadly</a>. Sign into iCloud once.' +
+          '</p></div>' +
         '</li>' +
         '<li>' +
-          '<strong>2. Pair ' + model.name + ' Over USB Once:</strong> ' +
-          cableWarning(model.port, model.name) + ' ' +
-          'Unlock your iPhone, tap <strong>Trust</strong> on <em>"Trust This Computer?"</em>, and enter your passcode. ' +
-          '<em>Optional pro-tip:</em> In iTunes Summary, tick <strong>"Sync with this iPhone over Wi&#8209;Fi"</strong> so Sideloadly refreshes automatically over Wi&#8209;Fi every 7 days without plugging back in.' +
+          '<span class="step-num">02</span>' +
+          '<div><strong>Plug in once with a ' + cableShort(model.port) + '</strong><p>' +
+          'Connect your <strong>' + model.name + '</strong> to your PC (avoid charge-only cables), unlock your phone, and tap <strong>Trust This Computer</strong>.' +
+          '</p></div>' +
         '</li>' +
         '<li>' +
-          '<strong>3. Sign &amp; Install <code>Beam.ipa</code> in Sideloadly ($0 Free Apple ID):</strong> ' +
-          'Download <code>Beam.ipa</code> above, open <strong>Sideloadly</strong>, confirm your <strong>' + model.name + '</strong> appears under <em>iDevice</em>, drag <code>Beam.ipa</code> in, type any <strong>free Apple ID</strong>, and click <strong>Start</strong> (enter your 6-digit 2FA code if asked; free Apple IDs allow up to 3 sideloaded apps). ' +
-          'Wait ~25s until it says <code>Done!</code> &mdash; Beam\'s icon now appears on your Home Screen and you can unplug the USB cable.' +
+          '<span class="step-num">03</span>' +
+          '<div><strong>Drop <code>Beam.ipa</code> into Sideloadly</strong><p>' +
+          'Sign with any free Apple ID and click <strong>Start</strong>. Once it says <code>Done!</code>, unplug the cable.' +
+          '</p></div>' +
         '</li>' +
         '<li>' +
-          '<strong>4. Trust Your Developer Certificate:</strong> ' +
-          'On your <strong>' + model.name + '</strong> (with brief Wi&#8209;Fi or cellular data for ~2 seconds so iOS verifies the signature), open <strong>Settings &rarr; General &rarr; VPN &amp; Device Management</strong> &rarr; tap your <strong>Apple ID</strong> under <em>Developer App</em> &rarr; tap <strong>Trust</strong> &rarr; confirm <strong>Trust</strong>.' +
+          '<span class="step-num">04</span>' +
+          '<div><strong>Trust your Apple ID</strong><p>' +
+          'Open <strong>Settings &rarr; General &rarr; VPN &amp; Device Management</strong>, tap your Apple ID, and tap <strong>Trust</strong>.' +
+          '</p></div>' +
         '</li>' +
         '<li>' +
-          '<strong>5. Turn On Developer Mode (Hidden Until Step 3 Finishes!):</strong> ' +
-          '<em>Important:</em> On iPhones that have never sideloaded before, Apple hides <em>Developer Mode</em> until <strong>after</strong> <code>Beam.ipa</code> is installed! ' +
-          'Now open <strong>Settings &rarr; Privacy &amp; Security &rarr; Developer Mode</strong> (near the bottom) &rarr; toggle <strong>ON</strong> &rarr; tap <strong>Restart</strong>. After rebooting, unlock your iPhone, tap <strong>Turn On</strong> on the popup, and enter your passcode.' +
+          '<span class="step-num">05</span>' +
+          '<div><strong>Enable Developer Mode</strong><p>' +
+          'Appears <em>after</em> Step 3 finishes: go to <strong>Settings &rarr; Privacy &amp; Security &rarr; Developer Mode</strong> &rarr; toggle <strong>On</strong> &rarr; restart &amp; confirm.' +
+          '</p></div>' +
         '</li>' +
         '<li>' + radioStepHTML(model) + '</li>';
     }

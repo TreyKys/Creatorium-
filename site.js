@@ -95,7 +95,7 @@
         }
 
         if (ver) {
-          if (dlLabel) dlLabel.textContent = "DOWNLOAD BEAM.IPA (" + ver + ")";
+          if (dlLabel) dlLabel.textContent = "Download Beam.ipa (" + ver + ")";
           if (meta) meta.textContent = "Product of ND Labs · Release " + ver;
           if (homeVer) homeVer.textContent = "Product of ND Labs · " + ver;
         }

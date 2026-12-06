@@ -3,824 +3,806 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beam — 100% Offline iPhone → Windows Bulk Transfer · Product of ND Labs</title>
-  <meta name="description" content="Beam moves 80+ GB of original iPhone photos and 4K videos directly into Windows folders over Wi‑Fi or Personal Hotspot — 100% offline, resumable, zero compression. Product of ND Labs." />
+  <title>Beam — iPhone to Windows Offline Transfer · Product of ND Labs</title>
+  <meta name="description" content="Move your iPhone photos and 4K videos straight to Windows over Personal Hotspot — zero internet, full original quality. Product of ND Labs." />
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
   <meta property="og:title" content="Beam — Product of ND Labs" />
-  <meta property="og:description" content="100% offline iPhone-to-Windows bulk photo & 4K video transfer engine. Zero internet, zero Windows installer, crash-resumable." />
+  <meta property="og:description" content="Move your iPhone camera roll straight to Windows offline. Zero internet, nothing installed on your PC." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://neurodevlabs.cloud/beam/" />
   <style>
-    /* ============================================================
-       Beam Product Page — Carbon & Neon Green (Stitch Design System)
-       Product of ND Labs (NeuroDev Labs · neurodevlabs.cloud)
-       ============================================================ */
     :root {
-      --surface: #0B0B0D;
-      --surface-lowest: #141417;
-      --surface-low: #18181C;
-      --surface-container: #202026;
-      --surface-high: #27272E;
-      --surface-highest: #32323B;
-      --outline-variant: #2E2E36;
-      --outline: #71717A;
-      --on-surface: #FFFFFF;
-      --on-surface-variant: #A1A1AA;
-      --primary: #39FF14;
-      --primary-hover: #22C55E;
-      --on-primary: #09090B;
-      --success-container: #132A13;
-      --error: #F87171;
-      --error-container: #3B1212;
+      --bg: #f4f1ea;
+      --surface: #faf8f3;
+      --surface-pure: #ffffff;
+      --surface-subtle: #ede9df;
+      --border: rgba(34, 33, 27, 0.085);
+      --border-hover: rgba(34, 33, 27, 0.18);
+      --ink: #22211b;
+      --ink-muted: #646156;
+      --ink-faint: #8f8b7e;
+      --sage: #3d6b46;
+      --sage-bg: rgba(61, 107, 70, 0.08);
+      --danger: #9e342c;
+      --danger-bg: rgba(158, 52, 44, 0.08);
 
-      --radius-sm: 4px;
-      --radius: 6px;
-      --radius-md: 8px;
-      --radius-lg: 12px;
-      --radius-full: 9999px;
-
-      --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+      --max: 980px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      background: var(--surface);
-      color: var(--on-surface);
-      font-family: var(--font-body);
-      font-size: 14px;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    .tabular { font-variant-numeric: tabular-nums; }
+    section[id] { scroll-margin-top: 88px; }
 
-    /* Navigation */
-    header.site-nav {
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: var(--ink); color: var(--surface); }
+
+    /* ============ NAV ============ */
+    .nav {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(20, 20, 23, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--outline-variant);
+      z-index: 50;
+      background: rgba(244, 241, 234, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
     }
-    .nav-inner {
-      max-width: 1200px;
+    .nav__inner {
+      max-width: var(--max);
       margin: 0 auto;
-      padding: 13px 24px;
+      padding: 0.9rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 1rem;
     }
-    .brand-group {
+    .nav__brand-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--on-surface);
+      gap: 0.65rem;
     }
-    .bolt-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: var(--radius-md);
-      background: var(--primary);
-      color: var(--on-primary);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .brand-name {
-      font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .nd-tag {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-high);
-      border: 1px solid var(--outline-variant);
-      color: var(--primary);
-      text-decoration: none;
-    }
-    .nd-tag:hover { border-color: var(--primary); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-    @media (max-width: 820px) {
-      .nav-links { display: none; }
-    }
-    .nav-links a {
-      color: var(--on-surface-variant);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 14px;
-    }
-    .nav-links a:hover { color: var(--on-surface); }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .status-pill {
+    .nav__nd {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: var(--radius-full);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 500;
-      background: var(--success-container);
-      color: var(--primary);
+      gap: 0.45rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.98rem;
     }
-    .status-pill.paused {
-      background: var(--error-container);
-      color: var(--error);
-    }
-    .status-pill .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
+    .nav__mark { width: 34px; height: 20px; color: var(--ink); }
+    .nav__sep { color: var(--ink-faint); font-weight: 300; }
+    .nav__title {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--ink);
+      text-decoration: none;
     }
 
-    /* Buttons */
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+    .nav__links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+    .nav__links a:hover { color: var(--ink); }
+
+    .nav__actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* ============ SOFT BUTTON STRUCTURE ============ */
     .btn {
       appearance: none;
       border: 1px solid transparent;
       cursor: pointer;
-      text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      font-family: var(--font-body);
-      font-size: 14px;
+      gap: 0.55rem;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
       font-weight: 600;
-      padding: 11px 18px;
-      border-radius: var(--radius);
-      transition: background 120ms ease-out, border-color 120ms ease-out, opacity 120ms ease-out;
+      letter-spacing: -0.005em;
+      padding: 0.82rem 1.45rem;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      white-space: nowrap;
     }
-    .btn-primary {
-      background: var(--primary);
-      color: var(--on-primary);
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-secondary {
-      background: var(--surface-lowest);
-      color: var(--on-surface);
-      border-color: var(--outline-variant);
-    }
-    .btn-secondary:hover { background: var(--surface-low); }
+    .btn svg { flex-shrink: 0; }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn:active { transform: translateY(0); }
 
-    /* Hero */
-    .hero {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 56px 24px 48px;
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 28px;
-      align-items: center;
+    .btn--primary {
+      background: var(--ink);
+      color: var(--surface-pure);
+      box-shadow: 0 8px 22px rgba(34, 33, 27, 0.13);
     }
-    .hero-copy {
-      grid-column: span 6;
+    .btn--primary:hover {
+      background: #313028;
+      box-shadow: 0 12px 28px rgba(34, 33, 27, 0.18);
+    }
+
+    .btn--soft {
+      background: var(--surface-pure);
+      color: var(--ink);
+      border-color: var(--border-hover);
+      box-shadow: 0 2px 8px rgba(34, 33, 27, 0.03);
+    }
+    .btn--soft:hover {
+      background: var(--surface);
+      border-color: rgba(34, 33, 27, 0.32);
+    }
+
+    .btn--sm {
+      padding: 0.5rem 0.95rem;
+      font-size: 0.85rem;
+      border-radius: 10px;
+      box-shadow: none;
+    }
+
+    .nav__burger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .nav__burger span {
+      width: 20px;
+      height: 1.8px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    @media (max-width: 720px) {
+      .nav__links {
+        position: fixed;
+        inset: 0;
+        flex-direction: column;
+        justify-content: center;
+        background: rgba(250, 248, 243, 0.98);
+        backdrop-filter: blur(14px);
+        font-size: 1.1rem;
+        gap: 1.8rem;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+        z-index: 55;
+      }
+      .nav__links.is-open { opacity: 1; pointer-events: auto; }
+      .nav__burger { display: flex; z-index: 60; }
+      .nav__burger.is-open span:nth-child(1) { transform: translateY(5.8px) rotate(45deg); }
+      .nav__burger.is-open span:nth-child(2) { opacity: 0; }
+      .nav__burger.is-open span:nth-child(3) { transform: translateY(-5.8px) rotate(-45deg); }
+    }
+
+    /* ============ HERO (CENTERED, CALM, MINIMAL) ============ */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: clamp(3.8rem, 8vw, 6.2rem) 1.5rem clamp(3rem, 6vw, 4.5rem);
+      text-align: center;
       display: flex;
       flex-direction: column;
-      gap: 18px;
-    }
-    .hero-visual {
-      grid-column: span 6;
-    }
-    @media (max-width: 960px) {
-      .hero-copy, .hero-visual { grid-column: span 12; }
+      align-items: center;
     }
 
-    .eyebrow-pill {
-      align-self: flex-start;
+    .eyebrow {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-bottom: 1rem;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 5px 11px;
-      border-radius: var(--radius-full);
-      background: var(--surface-high);
-      color: var(--on-surface-variant);
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 500;
+      gap: 0.5rem;
     }
+    .eyebrow__ver {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--sage);
+      background: var(--sage-bg);
+      padding: 0.14rem 0.55rem;
+      border-radius: 999px;
+    }
+    .eyebrow__ver.paused {
+      color: var(--danger);
+      background: var(--danger-bg);
+    }
+
     .hero h1 {
-      font-family: var(--font-display);
-      font-size: clamp(32px, 4.4vw, 48px);
-      font-weight: 800;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: clamp(2.15rem, 5vw, 3.55rem);
       line-height: 1.12;
-      letter-spacing: -0.025em;
-    }
-    .hero p.lede {
-      font-size: 15px;
-      color: var(--on-surface-variant);
-      max-width: 58ch;
-    }
-    .hero-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      padding-top: 16px;
-      border-top: 1px solid var(--outline-variant);
-    }
-    .hero-metrics .num {
-      font-family: var(--font-mono);
-      font-size: 19px;
-      font-weight: 600;
-      color: var(--on-surface);
-    }
-    .hero-metrics .lbl {
-      font-size: 12px;
-      color: var(--on-surface-variant);
-      margin-top: 2px;
+      letter-spacing: -0.03em;
+      max-width: 16ch;
+      color: var(--ink);
+      margin-bottom: 1.1rem;
     }
 
-    .visual-frame {
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid var(--outline-variant);
-      background: var(--surface-lowest);
-      position: relative;
-    }
-    .visual-frame img {
-      width: 100%;
-      height: 370px;
-      object-fit: cover;
-      display: block;
-    }
-    .visual-caption {
-      padding: 10px 14px;
-      border-top: 1px solid var(--outline-variant);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--on-surface-variant);
+    .hero__sub {
+      font-size: clamp(1rem, 1.4vw, 1.12rem);
+      color: var(--ink-muted);
+      max-width: 46ch;
+      line-height: 1.6;
+      margin-bottom: 1.9rem;
     }
 
-    /* Engineering Pillars */
-    .band {
-      background: var(--surface-low);
-      border-top: 1px solid var(--outline-variant);
-      border-bottom: 1px solid var(--outline-variant);
-      padding: 52px 24px;
-    }
-    .section-wrap {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-    .section-wrap h2 {
-      font-family: var(--font-display);
-      font-size: clamp(24px, 3vw, 34px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-    @media (max-width: 780px) {
-      .pillars-grid { grid-template-columns: 1fr; }
-    }
-    .pillar-card {
-      background: var(--surface-lowest);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--radius-md);
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .pillar-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--primary);
-    }
-    .pillar-card h3 {
-      font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 700;
-    }
-    .pillar-card p {
-      color: var(--on-surface-variant);
-      font-size: 14px;
-    }
-    .pillar-card code {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--on-surface);
+    .hero__banner {
+      display: none;
+      margin-bottom: 1.4rem;
+      padding: 0.65rem 1rem;
+      background: var(--surface-pure);
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      color: var(--ink);
     }
 
-    /* Sideload & Speed Modes */
-    .modes-section {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 52px 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-    .modes-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    @media (max-width: 820px) {
-      .modes-grid { grid-template-columns: 1fr; }
-    }
-    .mode-card {
-      background: var(--surface-lowest);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .mode-card.featured { border-color: var(--primary); }
-    .mode-card .tag {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--primary);
-    }
-    .mode-card .val {
-      font-family: var(--font-mono);
-      font-size: 20px;
-      font-weight: 600;
-    }
-    .mode-card p {
-      color: var(--on-surface-variant);
-      font-size: 13px;
-    }
-
-    /* Footer */
-    footer.site-footer {
-      background: var(--surface-lowest);
-      border-top: 1px solid var(--outline-variant);
-      padding: 24px;
-    }
-    .footer-inner {
-      max-width: 1200px;
-      margin: 0 auto;
+    .hero__cta-row {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 13px;
-      color: var(--on-surface-variant);
-    }
-    .footer-inner a {
-      color: var(--on-surface);
-      text-decoration: none;
-    }
-    .footer-inner a:hover { color: var(--primary); }
-
-    /* Interactive iPhone 11 -> 18 Installation Guide & Download Modal */
-    @keyframes beamSpin {
-      to { transform: rotate(360deg); }
-    }
-    .mini-spin {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      border: 2px solid rgba(57, 255, 20, 0.25);
-      border-top-color: var(--primary);
-      animation: beamSpin 0.72s linear infinite;
-      display: inline-block;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 0.8rem;
     }
 
-    .install-band {
-      background: var(--surface-low);
-      border-top: 1px solid var(--outline-variant);
-      padding: 52px 24px;
+    .hero__caption {
+      font-size: 0.8rem;
+      color: var(--ink-faint);
+      margin-bottom: 3rem;
     }
-    .install-card {
-      background: var(--surface-lowest);
-      border: 1px solid var(--outline-variant);
+
+    /* Minimal Visual Flow Card */
+    .flow-card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 24px;
+      padding: clamp(1.3rem, 3vw, 2rem);
+      box-shadow: 0 20px 50px rgba(34, 33, 27, 0.045);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 1rem;
+      text-align: left;
+    }
+    @media (max-width: 760px) {
+      .flow-card {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+      .flow-arrow { display: none; }
+    }
+
+    .flow-step {
+      background: var(--surface-pure);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+    }
+    .flow-step__tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-faint);
+      margin-bottom: 0.3rem;
+    }
+    .flow-step__title {
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .flow-step__desc {
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      margin-top: 0.18rem;
+    }
+    .flow-arrow {
+      color: var(--ink-faint);
+      display: grid;
+      place-items: center;
+    }
+
+    /* ============ SETUP SECTION (CLEAN & BREATHABLE) ============ */
+    .section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: clamp(3rem, 6vw, 4.8rem) 1.5rem;
+    }
+
+    .section__header {
       display: flex;
-      flex-direction: column;
-      gap: 18px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+    }
+    .section__header h2 {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: clamp(1.55rem, 3vw, 2.05rem);
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .section__header p {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+    }
+
+    .setup-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.3rem, 3vw, 2rem);
+      box-shadow: 0 18px 44px rgba(34, 33, 27, 0.04);
     }
 
     .beam-guide {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 1.15rem;
     }
-    .beam-guide__selector-box {
-      background: var(--surface-low);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .beam-guide__label {
+    .beam-guide__bar {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--primary);
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
     }
-    .beam-guide__count {
-      color: var(--on-surface-variant);
-      background: var(--surface-high);
-      padding: 2px 8px;
-      border-radius: var(--radius-full);
-      font-size: 10.5px;
+    .beam-guide__field {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
     }
-    .beam-guide__select-wrap {
-      position: relative;
+    .beam-guide__label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink-muted);
     }
     .beam-guide__select {
       width: 100%;
       appearance: none;
       -webkit-appearance: none;
-      background-color: var(--surface-lowest);
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2339FF14' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+      background-color: var(--surface-pure);
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2322211b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
       background-repeat: no-repeat;
       background-position: right 14px center;
-      border: 1px solid var(--primary);
-      border-radius: var(--radius);
-      color: var(--on-surface);
-      font-family: var(--font-display);
-      font-size: 15px;
+      border: 1px solid var(--border-hover);
+      border-radius: var(--radius-sm);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
       font-weight: 600;
-      padding: 11px 40px 11px 14px;
+      padding: 0.72rem 2.5rem 0.72rem 0.95rem;
       cursor: pointer;
       outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
+    .beam-guide__select:hover { border-color: rgba(34, 33, 27, 0.36); }
     .beam-guide__select:focus {
-      box-shadow: 0 0 0 2px rgba(57, 255, 20, 0.25);
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(34, 33, 27, 0.08);
     }
-    .beam-guide__select optgroup {
-      background: #141417;
-      color: #39FF14;
-      font-family: var(--font-body);
-      font-weight: 700;
-    }
-    .beam-guide__select option {
-      background: #18181C;
-      color: #FFFFFF;
-      font-weight: 500;
-    }
-    .beam-guide__specs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-    @media (max-width: 780px) {
-      .beam-guide__specs { grid-template-columns: repeat(2, 1fr); }
-    }
-    .beam-spec-chip {
-      background: var(--surface-lowest);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--radius);
-      padding: 8px 10px;
+
+    .beam-guide__pills {
       display: flex;
-      flex-direction: column;
-      gap: 2px;
+      flex-wrap: wrap;
+      gap: 0.45rem;
     }
-    .beam-spec-chip .k {
-      font-size: 10.5px;
-      font-weight: 600;
-      color: var(--on-surface-variant);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+    .beam-pill {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      background: var(--surface-pure);
+      border: 1px solid var(--border);
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
     }
-    .beam-spec-chip .v {
+    .beam-pill--live {
+      color: var(--sage);
+      background: var(--sage-bg);
+      border-color: rgba(61, 107, 70, 0.22);
       font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--on-surface);
+      font-size: 0.75rem;
     }
-    .beam-spec-chip .v.neon { color: var(--primary); }
-    .beam-guide__model-note {
-      font-size: 12.5px;
-      color: var(--on-surface-variant);
-      border-left: 2px solid var(--primary);
-      padding-left: 10px;
+
+    .beam-guide__tip {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
     }
+
     .beam-guide__steps {
       list-style: none;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 0.85rem;
     }
     .beam-guide__steps.beam-guide__steps--compact {
       grid-template-columns: 1fr;
     }
-    @media (max-width: 860px) {
+    @media (max-width: 780px) {
       .beam-guide__steps { grid-template-columns: 1fr; }
     }
     .beam-guide__steps li {
-      background: var(--surface-low);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--radius);
-      padding: 12px 14px;
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--on-surface-variant);
+      background: var(--surface-pure);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.1rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.8rem;
+      align-items: start;
     }
-    .beam-guide__steps li strong { color: var(--on-surface); }
-    .beam-guide__steps li a { color: var(--primary); font-weight: 600; }
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--ink-faint);
+      background: var(--bg);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      margin-top: 0.05rem;
+    }
+    .beam-guide__steps li strong {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .beam-guide__steps li p {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      margin-top: 0.22rem;
+      line-height: 1.52;
+    }
+    .beam-guide__steps li p strong {
+      font-family: var(--font-body);
+      font-size: inherit;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .beam-guide__steps li a {
+      color: var(--ink);
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: rgba(34, 33, 27, 0.35);
+      text-underline-offset: 2px;
+    }
+    .beam-guide__steps li a:hover { text-decoration-color: var(--ink); }
     .beam-guide__steps li code {
       font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--on-surface);
-      background: var(--surface-high);
-      padding: 1px 5px;
-      border-radius: var(--radius-sm);
+      font-size: 0.82em;
+      background: var(--bg);
+      padding: 0.08em 0.38em;
+      border-radius: 5px;
+      color: var(--ink);
     }
 
+    /* ============ 3 QUIET HIGHLIGHTS ============ */
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 780px) {
+      .highlights { grid-template-columns: 1fr; }
+    }
+    .highlight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+    }
+    .highlight-card h3 {
+      font-family: var(--font-sans);
+      font-size: 1.02rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin-bottom: 0.38rem;
+    }
+    .highlight-card p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* ============ FOOTER ============ */
+    .footer {
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    .footer__inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 1.8rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      font-size: 0.84rem;
+      color: var(--ink-faint);
+    }
+    .footer__inner a {
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+    .footer__inner a:hover { color: var(--ink); }
+    .footer__links {
+      display: flex;
+      gap: 1.4rem;
+    }
+
+    /* ============ MODAL ============ */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(9, 9, 11, 0.82);
-      backdrop-filter: blur(6px);
+      background: rgba(34, 33, 27, 0.42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 1rem;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
       width: 100%;
-      max-width: 680px;
+      max-width: 620px;
       max-height: 88vh;
       overflow-y: auto;
-      background: var(--surface-lowest);
-      border: 1px solid var(--outline-variant);
+      background: var(--surface);
+      border: 1px solid var(--border-hover);
       border-radius: var(--radius-lg);
-      padding: 22px;
+      padding: 1.5rem;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 1rem;
+      box-shadow: 0 28px 64px rgba(34, 33, 27, 0.2);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .modal-head h2 {
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .modal-close {
+      appearance: none;
+      border: 1px solid var(--border-hover);
+      background: var(--surface-pure);
+      color: var(--ink-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .modal-close:hover { color: var(--ink); border-color: var(--ink); }
+    .paused-box {
+      display: none;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-sm);
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-size: 0.88rem;
     }
   </style>
 </head>
 <body>
-  <header class="site-nav">
-    <div class="nav-inner">
-      <div style="display:flex;align-items:center;gap:10px">
-        <a class="brand-group" href="/beam/">
-          <span class="bolt-badge" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-          </span>
-          <span class="brand-name">Beam</span>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <div class="nav__inner">
+      <div class="nav__brand-wrap">
+        <a class="nav__nd" href="/" aria-label="NeuroDev Labs home">
+          <svg class="nav__mark" viewBox="-28 -8 146 82" aria-hidden="true">
+            <path fill="currentColor" d="M0,64 V34 Q0,18 17,18 h6 Q40,18 40,34 v30 H26 V36 q0,-5 -5,-5 h-2 q-5,0 -5,5 v28 Z"/>
+            <path fill="currentColor" d="M52,0 h14 v50 h14 v14 H52 Z"/>
+            <rect fill="currentColor" x="92" y="50" width="14" height="14"/>
+            <path stroke="currentColor" stroke-width="3.5" fill="none" d="M0,46 H-13 M-13,46 V34 M-13,46 V58"/>
+            <rect fill="currentColor" x="-18" y="26" width="9" height="9"/>
+            <rect fill="currentColor" x="-18" y="57" width="9" height="9"/>
+            <path stroke="currentColor" stroke-width="3.5" fill="none" d="M66,12 H79 M79,12 V1 M79,12 V24"/>
+            <rect fill="currentColor" x="74.5" y="-7" width="9" height="9"/>
+            <rect fill="currentColor" x="74.5" y="23" width="9" height="9"/>
+          </svg>
+          <span>ndevl.</span>
         </a>
-        <a class="nd-tag" href="/">Product of ND Labs ↗</a>
+        <span class="nav__sep">/</span>
+        <a class="nav__title" href="/beam/">Beam</a>
       </div>
 
-      <nav class="nav-links" aria-label="Beam sections">
-        <a href="#install">iPhone 11–18 Install Guide</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#modes">Transfer Modes</a>
-        <a href="/">All ND Labs Products</a>
+      <nav class="nav__links" id="beamNavLinks" aria-label="Beam navigation">
+        <a href="#install">Setup</a>
+        <a href="#details">How it works</a>
+        <a href="/">ND Labs</a>
       </nav>
 
-      <div class="nav-actions">
-        <span id="liveReleasePill" class="status-pill tabular">
-          <span id="liveReleaseSpin" class="mini-spin" aria-hidden="true"></span>
-          <span id="liveReleaseDot" class="dot" style="display:none"></span>
-          <span id="liveReleaseText">Checking Release…</span>
-        </span>
-        <button id="navDownloadBtn" type="button" class="btn btn-primary" style="padding:8px 14px;font-size:13px">
-          Download Beam.ipa
+      <div class="nav__actions">
+        <button id="navDownloadBtn" type="button" class="btn btn--primary btn--sm">
+          Download
+        </button>
+        <button class="nav__burger" id="beamBurger" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- ============ HERO ============ -->
     <section class="hero">
-      <div class="hero-copy">
-        <span class="eyebrow-pill">PRODUCT OF ND LABS · 100% OFFLINE · ZERO WINDOWS INSTALLER</span>
-
-        <h1>Move your entire iPhone camera roll to Windows without internet.</h1>
-
-        <p class="lede">
-          Beam turns your iPhone's Personal Hotspot or local Wi‑Fi into a direct radio transfer server. Open the local address in Microsoft Edge or Google Chrome on Windows to write unmodified HEIC, ProRAW, Live Photos, and 4K MOV originals straight into <code>YYYY/MM Month</code> folders.
-        </p>
-
-        <div id="heroBannerNote" style="display:none;padding:10px 13px;border-radius:var(--radius);background:var(--surface-low);border:1px solid var(--primary);font-size:13px;color:var(--on-surface)"></div>
-
-        <div style="display:flex;flex-wrap:wrap;gap:10px;padding-top:4px">
-          <button id="heroDownloadBtn" type="button" class="btn btn-primary">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            <span id="heroDownloadLabel">Download Beam for iOS (.ipa)</span>
-          </button>
-          <a href="#install" class="btn btn-secondary">iPhone 11–18 Setup Guide ↓</a>
-        </div>
-
-        <div class="hero-metrics">
-          <div>
-            <div class="num tabular">0 KB</div>
-            <div class="lbl">Internet / Mobile Data Used</div>
-          </div>
-          <div>
-            <div class="num tabular">4× Streams</div>
-            <div class="lbl">Parallel Atomic Disk Writes</div>
-          </div>
-          <div>
-            <div class="num tabular">37 Models</div>
-            <div class="lbl">iPhone 11 → iPhone 18 Verified</div>
-          </div>
-        </div>
+      <div class="eyebrow">
+        <span>Product of ND Labs</span>
+        <span id="liveReleaseText" class="eyebrow__ver">v1.2</span>
       </div>
 
-      <div class="hero-visual">
-        <div class="visual-frame">
-          <img src="/beam/assets/beam-desk.jpg" alt="iPhone running Beam alongside a Windows laptop receiving original media folders" />
-          <div class="visual-caption">
-            <span>Beam iOS Engine + Offline Windows Edge Receiver</span>
-            <span style="color:var(--primary)">Product of ND Labs</span>
-          </div>
-        </div>
+      <h1>Your iPhone camera roll, straight to Windows.</h1>
+
+      <p class="hero__sub">
+        Move 80+ GB of original photos and 4K videos over Personal Hotspot&mdash;zero internet used, nothing to install on your PC.
+      </p>
+
+      <div id="heroBannerNote" class="hero__banner"></div>
+
+      <div class="hero__cta-row">
+        <button id="heroDownloadBtn" type="button" class="btn btn--primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="heroDownloadLabel">Download for iPhone</span>
+        </button>
+        <a href="#install" class="btn btn--soft">Setup guide</a>
       </div>
-    </section>
 
-    <!-- Interactive iPhone 11 -> iPhone 18 Model-Specific Installation Guide -->
-    <section id="install" class="install-band">
-      <div class="section-wrap">
-        <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
-          <div>
-            <span class="eyebrow-pill" style="margin-bottom:8px">MODEL-TAILORED INSTALLATION · FREE APPLE ID ($0)</span>
-            <h2>Install Beam on Your iPhone (iPhone 11 → iPhone 18)</h2>
-            <p style="color:var(--on-surface-variant);margin-top:4px;max-width:68ch">
-              Pick your exact iPhone model below to see the right USB pairing cable, non-Microsoft-Store Windows drivers, exact Developer Mode activation sequence, and fastest 5 GHz radio setting for your hardware.
-            </p>
-          </div>
-          <a id="inlineIpaBtn" href="https://github.com/TreyKys/beam/releases/latest/download/Beam.ipa" class="btn btn-primary">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            <span id="inlineIpaLabel">Download Beam.ipa</span>
-          </a>
+      <p class="hero__caption">Free &middot; Open-source &middot; Supports iPhone 11 through iPhone 18</p>
+
+      <div class="flow-card" aria-label="How Beam transfers offline">
+        <div class="flow-step">
+          <div class="flow-step__tag">01 &middot; iPhone</div>
+          <div class="flow-step__title">Turn on Hotspot</div>
+          <div class="flow-step__desc">Switch Mobile Data off&mdash;zero data is used.</div>
         </div>
 
-        <div class="install-card">
-          <div id="pageInstallGuideMount"></div>
+        <div class="flow-arrow" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+        </div>
+
+        <div class="flow-step">
+          <div class="flow-step__tag">02 &middot; Windows</div>
+          <div class="flow-step__title">Open link in Edge or Chrome</div>
+          <div class="flow-step__desc">No cable required, no PC app to install.</div>
+        </div>
+
+        <div class="flow-arrow" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg>
+        </div>
+
+        <div class="flow-step">
+          <div class="flow-step__tag">03 &middot; Saved</div>
+          <div class="flow-step__title">Sorted into Year / Month</div>
+          <div class="flow-step__desc">Full-quality HEIC &amp; 4K MOV, resumable anytime.</div>
         </div>
       </div>
     </section>
 
-    <!-- 4 Engineering Pillars -->
-    <section id="architecture" class="band" style="background:var(--surface)">
-      <div class="section-wrap">
+    <!-- ============ SETUP ============ -->
+    <section id="install" class="section">
+      <div class="section__header">
         <div>
-          <h2>Why Beam works sharper than Xender or Snapdrop</h2>
-          <p style="color:var(--on-surface-variant);margin-top:4px;max-width:65ch">
-            Engineered by ND Labs from raw Swift <code>Network.framework</code>, <code>PhotoKit</code>, and pure-Swift ASN.1 X.509 primitives — zero third-party dependencies, zero cloud relays.
-          </p>
+          <h2>Set up in 3 minutes</h2>
+          <p>Select your iPhone model for your exact cable and Hotspot setting.</p>
         </div>
+        <a id="inlineIpaBtn" href="https://github.com/TreyKys/beam/releases/latest/download/Beam.ipa" class="btn btn--primary btn--sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span id="inlineIpaLabel">Download Beam.ipa</span>
+        </a>
+      </div>
 
-        <div class="pillars-grid">
-          <article class="pillar-card">
-            <div class="pillar-meta">
-              <span>NetworkDiscovery · bridge100 / en0</span>
-              <span>RADIO</span>
-            </div>
-            <h3>Direct Personal Hotspot Mode</h3>
-            <p>
-              Even with Mobile Data switched OFF, connecting your Windows laptop directly to your iPhone's Personal Hotspot creates a point-to-point Wi‑Fi link with zero router hop and zero data charges.
-            </p>
-          </article>
-
-          <article class="pillar-card">
-            <div class="pillar-meta">
-              <span>DERCertificate · :8443 TLS</span>
-              <span>CRYPTO</span>
-            </div>
-            <h3>Offline SAN-HTTPS Folder Writing</h3>
-            <p>
-              Generates an on-device ECDSA P‑256 X.509 v3 certificate with IPv4 Subject Alternative Names so Edge and Chrome unlock <code>showDirectoryPicker</code> offline for 4 parallel disk streams.
-            </p>
-          </article>
-
-          <article class="pillar-card">
-            <div class="pillar-meta">
-              <span>FilePlanner · ZipStreamWriter</span>
-              <span>RESUME</span>
-            </div>
-            <h3>Millisecond Crash-Resume &amp; ZIP64</h3>
-            <p>
-              Lose Wi‑Fi mid-transfer? Re-picking the same Windows folder verifies exact byte counts and skips completed files in milliseconds. Or stream a &gt;4 GiB store-only ZIP64 archive on plain HTTP.
-            </p>
-          </article>
-
-          <article id="cleanup" class="pillar-card">
-            <div class="pillar-meta">
-              <span>AwakeGuardian · PhotoVault</span>
-              <span>SAFETY</span>
-            </div>
-            <h3>Copy Only Default + Optional Verified Cleanup</h3>
-            <p>
-              Defaults to read-only <strong>Copy Only</strong>. Opt into <strong>Copy + Free Space</strong> on either device to track PC-verified bytes and move only confirmed items to iOS <em>Recently Deleted</em> (30-day safety net).
-            </p>
-          </article>
-        </div>
+      <div class="setup-card">
+        <div id="pageInstallGuideMount"></div>
       </div>
     </section>
 
-    <!-- Transfer Modes -->
-    <section id="modes" class="modes-section">
-      <h2>Three Ways to Connect — Zero Internet Required</h2>
-      <div class="modes-grid">
-        <div class="mode-card featured">
-          <span class="tag">FASTEST · iPHONE 12 → iPHONE 18</span>
-          <span class="val">5 GHz Personal Hotspot</span>
-          <p>Turn Mobile Data OFF, turn Personal Hotspot ON (with <em>Maximize Compatibility</em> OFF), connect Windows Wi‑Fi directly to your iPhone, and open the local URL.</p>
-        </div>
-        <div class="mode-card">
-          <span class="tag" style="color:var(--on-surface-variant)">BEST FOR iPHONE 11 / SE &amp; HOME STUDIO</span>
-          <span class="val">5 GHz Local Wi‑Fi LAN</span>
-          <p>Connect both your iPhone and Windows PC to the same 5 GHz Wi‑Fi router — unlocks full Wi‑Fi 6 speed even on 2.4 GHz-Hotspot models.</p>
-        </div>
-        <div class="mode-card">
-          <span class="tag" style="color:var(--on-surface-variant)">UNIVERSAL BROWSER FALLBACK</span>
-          <span class="val">Store-Only ZIP64 Stream</span>
-          <p>Works in Firefox, Brave, Edge, Safari, or Chrome on plain HTTP with pre-computed <code>Content-Length</code> and 0 MB temp phone storage.</p>
-        </div>
+    <!-- ============ 3 QUIET HIGHLIGHTS ============ -->
+    <section id="details" class="section" style="padding-top:1rem">
+      <div class="highlights">
+        <article class="highlight-card">
+          <h3>100% offline</h3>
+          <p>Transfers travel directly between your iPhone and laptop radio&mdash;never through the cloud or mobile data.</p>
+        </article>
+        <article class="highlight-card">
+          <h3>Untouched originals</h3>
+          <p>Every HEIC, ProRAW, Live Photo pair, and 4K video is written byte-for-byte without compression.</p>
+        </article>
+        <article class="highlight-card">
+          <h3>Safe &amp; resumable</h3>
+          <p>Copy-only by default. Interrupted transfers skip already-saved files in milliseconds when resumed.</p>
+        </article>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <strong style="color:var(--on-surface)">Beam</strong> — Product of <a href="/">ND Labs (NeuroDev Labs)</a> · Lagos, Nigeria.
-      </div>
-      <div style="display:flex;gap:16px;flex-wrap:wrap;font-family:var(--font-mono);font-size:12px">
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <span>Beam &middot; Product of <a href="/">ND Labs (NeuroDev Labs)</a></span>
+      <div class="footer__links">
         <a href="/">neurodevlabs.cloud</a>
-        <a href="https://github.com/TreyKys/beam" target="_blank" rel="noopener">GitHub Source</a>
-        <a href="/beam/control.json" target="_blank" rel="noopener">Control Status JSON</a>
+        <a href="https://github.com/TreyKys/beam" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </footer>
 
-  <!-- Download & Model-Specific Sideload Modal -->
+  <!-- ============ MODAL ============ -->
   <div id="downloadModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
-        <div style="display:flex;align-items:center;gap:10px">
-          <img src="/beam/assets/beam-icon.png" alt="Beam icon" style="width:40px;height:40px;border-radius:9px;border:1px solid var(--outline-variant)" />
-          <div>
-            <h2 id="modalTitle" style="font-family:var(--font-display);font-size:18px;font-weight:700">Install Beam on iPhone ($0 Sideload)</h2>
-            <span id="modalSubtitle" style="font-family:var(--font-mono);font-size:11.5px;color:var(--primary)">Product of ND Labs</span>
-          </div>
+      <div class="modal-head">
+        <div>
+          <h2 id="modalTitle">Install Beam on iPhone</h2>
+          <span id="modalSubtitle" style="font-size:0.8rem;color:var(--ink-muted)">Product of ND Labs &middot; Free sideload</span>
         </div>
-        <button id="closeModalBtn" type="button" class="btn btn-secondary" style="padding:6px 11px;font-size:12px">Close</button>
+        <button id="closeModalBtn" type="button" class="modal-close" aria-label="Close">&times;</button>
       </div>
 
-      <div id="modalDeactivatedBox" style="display:none;padding:12px 14px;border-radius:var(--radius);background:var(--error-container);border:1px solid var(--error);color:var(--on-surface);font-size:13px"></div>
+      <div id="modalDeactivatedBox" class="paused-box"></div>
 
-      <div id="modalActiveBox" style="display:flex;flex-direction:column;gap:14px">
-        <a id="directIpaBtn" href="https://github.com/TreyKys/beam/releases/latest/download/Beam.ipa" class="btn btn-primary" style="width:100%;padding:13px">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+      <div id="modalActiveBox" style="display:flex;flex-direction:column;gap:1rem">
+        <a id="directIpaBtn" href="https://github.com/TreyKys/beam/releases/latest/download/Beam.ipa" class="btn btn--primary" style="width:100%">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           <span id="directIpaLabel">Download Beam.ipa</span>
         </a>
 
         <div id="modalInstallGuideMount"></div>
-
-        <p style="font-size:12px;color:var(--on-surface-variant)" id="modalReleaseNotes"></p>
       </div>
     </div>
   </div>
@@ -833,6 +815,23 @@
       if (window.NDLabsBeamGuide) {
         window.NDLabsBeamGuide.mount(document.getElementById('pageInstallGuideMount'), { id: 'page', compact: false });
         window.NDLabsBeamGuide.mount(document.getElementById('modalInstallGuideMount'), { id: 'modal', compact: true });
+      }
+
+      const burger = document.getElementById('beamBurger');
+      const navLinks = document.getElementById('beamNavLinks');
+      if (burger && navLinks) {
+        burger.addEventListener('click', () => {
+          const open = navLinks.classList.toggle('is-open');
+          burger.classList.toggle('is-open', open);
+          burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        navLinks.querySelectorAll('a').forEach((a) => {
+          a.addEventListener('click', () => {
+            navLinks.classList.remove('is-open');
+            burger.classList.remove('is-open');
+            burger.setAttribute('aria-expanded', 'false');
+          });
+        });
       }
 
       const modal = document.getElementById('downloadModal');
@@ -851,34 +850,20 @@
         openModal();
       }
 
-      function finishReleaseBadge(fallbackText) {
-        const spin = document.getElementById('liveReleaseSpin');
-        const dot = document.getElementById('liveReleaseDot');
-        const pillTxt = document.getElementById('liveReleaseText');
-        if (spin) spin.style.display = 'none';
-        if (dot) dot.style.display = 'inline-block';
-        if (fallbackText && pillTxt) pillTxt.textContent = fallbackText;
-      }
-
-      // Hydrate live version, status, banner, and IPA link from /beam/control.json
       const ctrl = new AbortController();
       const tmr = setTimeout(() => ctrl.abort(), 5000);
       fetch('/beam/control.json?t=' + Date.now(), { cache: 'no-store', signal: ctrl.signal })
         .then((r) => r.ok ? r.json() : null)
         .then((cfg) => {
           clearTimeout(tmr);
-          if (!cfg) {
-            finishReleaseBadge('Active Release');
-            return;
-          }
-          const pill = document.getElementById('liveReleasePill');
+          if (!cfg) return;
+          const pillTxt = document.getElementById('liveReleaseText');
           const heroLbl = document.getElementById('heroDownloadLabel');
           const ipaBtn = document.getElementById('directIpaBtn');
           const ipaLbl = document.getElementById('directIpaLabel');
           const inlineIpaBtn = document.getElementById('inlineIpaBtn');
           const inlineIpaLbl = document.getElementById('inlineIpaLabel');
           const modalSub = document.getElementById('modalSubtitle');
-          const notes = document.getElementById('modalReleaseNotes');
 
           const ver = cfg.latestVersion ? `v${cfg.latestVersion}` : '';
           if (cfg.ipaDirectURL) {
@@ -887,8 +872,8 @@
           }
 
           if (cfg.status && cfg.status !== 'active') {
-            pill.className = 'status-pill paused';
-            finishReleaseBadge(cfg.status === 'maintenance' ? 'Maintenance' : 'Release Paused');
+            pillTxt.className = 'eyebrow__ver paused';
+            pillTxt.textContent = cfg.status === 'maintenance' ? 'Maintenance' : 'Paused';
             document.getElementById('modalActiveBox').style.display = 'none';
             const box = document.getElementById('modalDeactivatedBox');
             box.style.display = 'block';
@@ -898,20 +883,17 @@
               inlineIpaBtn.removeAttribute('href');
               inlineIpaBtn.style.opacity = '0.5';
               inlineIpaBtn.style.pointerEvents = 'none';
-              if (inlineIpaLbl) inlineIpaLbl.textContent = 'Downloads Paused by ND Labs';
+              if (inlineIpaLbl) inlineIpaLbl.textContent = 'Paused';
             }
             return;
           }
 
-          finishReleaseBadge(ver ? `Live Release ${ver}` : 'Active Release');
           if (ver) {
-            heroLbl.textContent = `Download Beam ${ver} (.ipa)`;
+            pillTxt.textContent = ver;
+            heroLbl.textContent = `Download for iPhone (${ver})`;
             ipaLbl.textContent = `Download Beam.ipa (${ver})`;
             if (inlineIpaLbl) inlineIpaLbl.textContent = `Download Beam.ipa (${ver})`;
             modalSub.textContent = `Product of ND Labs · Release ${ver}`;
-          }
-          if (cfg.releaseNotes) {
-            notes.textContent = `What's in ${ver}: ${cfg.releaseNotes}`;
           }
           if (cfg.bannerMessage) {
             const hb = document.getElementById('heroBannerNote');
@@ -919,10 +901,7 @@
             hb.textContent = cfg.bannerMessage;
           }
         })
-        .catch(() => {
-          clearTimeout(tmr);
-          finishReleaseBadge('Active Release');
-        });
+        .catch(() => clearTimeout(tmr));
     })();
   </script>
 </body>

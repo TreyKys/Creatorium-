@@ -207,33 +207,38 @@
       </div>
 
       <!-- FEATURED UTILITY RELEASE — BEAM (iOS → WINDOWS OFFLINE BULK TRANSFER) -->
-      <article class="beam-spotlight reveal" id="beam-spotlight" aria-labelledby="beam-spotlight-title">
+      <article class="card card--live beam-spotlight reveal" id="beam-spotlight" aria-labelledby="beam-spotlight-title">
         <div class="beam-spotlight__copy">
-          <div class="card__head" style="margin-bottom:.8rem">
-            <span class="card__num" style="color:rgba(255,255,255,.55)">NEW RELEASE</span>
-            <h3 id="beam-spotlight-title" style="color:#ffffff">Beam</h3>
-            <span class="beam-tag-live"><span class="beam-dot"></span>LIVE ON iOS &middot; PRODUCT OF ND LABS</span>
+          <div class="card__head">
+            <span class="card__num">05</span>
+            <h3 id="beam-spotlight-title">Beam</h3>
+            <span class="card__tag card__tag--live"><span class="pulse-dot"></span>Product of ND Labs</span>
           </div>
-          <p class="beam-spotlight__headline">
-            Move your entire iPhone camera roll to any Windows laptop&mdash;100% offline, zero compression, nothing installed on Windows.
+          <p class="card__headline">
+            Your iPhone camera roll, straight to Windows&mdash;offline.
           </p>
-          <p class="beam-spotlight__pitch">
-            Built for creators whose iPhones are choked with 4K videos. Beam turns your iPhone&rsquo;s Personal Hotspot or local Wi&#8209;Fi into a direct radio transfer server so Microsoft Edge or Chrome writes unmodified HEIC, ProRAW, Live Photos, and MOV originals straight into <code>YYYY/MM Month</code> folders&mdash;with millisecond crash-resume and optional verified-only space cleanup.
+          <p class="card__pitch">
+            Move 80+ GB of original photos and 4K videos over Personal Hotspot with Mobile Data off. Nothing installed on Windows, sorted neatly into <code>Year / Month</code> folders.
           </p>
           <div class="beam-spotlight__actions">
-            <button type="button" class="beam-btn-neon" id="openBeamModalBtn">
-              DOWNLOAD BEAM.IPA &darr;
+            <button type="button" class="beam-soft-btn beam-soft-btn--primary" id="openBeamModalBtn">
+              Download for iPhone
             </button>
-            <a class="beam-btn-outline" href="beam/">
-              EXPLORE BEAM ARCHITECTURE &nearr;
+            <a class="beam-soft-btn beam-soft-btn--secondary" href="beam/">
+              Setup guide &rarr;
             </a>
           </div>
         </div>
 
-        <div class="beam-spotlight__visual">
-          <img src="beam/assets/beam-desk.jpg" alt="Beam running offline between iPhone and Windows laptop" loading="lazy" />
-          <div class="beam-spotlight__caption">
-            <span>0 KB Internet &middot; 4&times; Parallel Streams &middot; ZIP64 Fallback</span>
+        <div class="beam-spotlight__spec" aria-label="Beam highlights">
+          <div class="beam-spec-box__rows">
+            <div class="beam-spec-row"><span>Connection</span><strong>Personal Hotspot / Wi&#8209;Fi</strong></div>
+            <div class="beam-spec-row"><span>Mobile data</span><strong>0 KB used</strong></div>
+            <div class="beam-spec-row"><span>Windows app</span><strong>None (Edge or Chrome)</strong></div>
+            <div class="beam-spec-row"><span>Supported</span><strong>iPhone 11 &rarr; iPhone 18</strong></div>
+          </div>
+          <div class="beam-spec-box__foot">
+            <span>Free &amp; Open-Source</span>
             <span id="homeBeamVersion">Product of ND Labs</span>
           </div>
         </div>
@@ -392,12 +397,9 @@
   <div class="beam-modal" id="beamDownloadModal" role="dialog" aria-modal="true" aria-labelledby="beamModalTitle" hidden>
     <div class="beam-modal__card">
       <div class="beam-modal__head">
-        <div style="display:flex;align-items:center;gap:.75rem">
-          <img src="beam/assets/beam-icon.png" alt="Beam icon" class="beam-modal__icon" />
-          <div>
-            <h3 id="beamModalTitle">Install Beam for iOS</h3>
-            <span class="beam-modal__sub" id="beamModalMeta">Product of ND Labs &middot; Free Sideload</span>
-          </div>
+        <div>
+          <h3 id="beamModalTitle">Install Beam for iOS</h3>
+          <span class="beam-modal__sub" id="beamModalMeta">Product of ND Labs &middot; Free Sideload</span>
         </div>
         <button type="button" class="beam-modal__close" id="closeBeamModalBtn" aria-label="Close Beam modal">&times;</button>
       </div>
@@ -406,14 +408,14 @@
 
       <div id="beamModalActive">
         <a id="beamModalDownloadLink" href="https://github.com/TreyKys/beam/releases/latest/download/Beam.ipa" class="beam-btn-neon" style="width:100%;justify-content:center;margin-bottom:1rem">
-          <span id="beamModalDownloadLabel">DOWNLOAD BEAM.IPA</span>
+          <span id="beamModalDownloadLabel">Download Beam.ipa</span>
         </a>
 
         <div id="homeBeamInstallMount"></div>
 
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1rem;font-size:.82rem;flex-wrap:wrap;gap:.5rem">
-          <a href="beam/#install" style="color:#39FF14;text-decoration:none;font-family:var(--font-display)">Full iPhone 11–18 Setup &amp; Architecture &rarr;</a>
-          <span style="color:rgba(255,255,255,.5)">Product of ND Labs</span>
+          <a href="beam/#install" style="color:var(--ink-0);font-weight:600;font-family:var(--font-display)">Full iPhone 11–18 Setup &amp; Architecture &rarr;</a>
+          <span style="color:var(--ink-2)">Product of ND Labs</span>
         </div>
       </div>
     </div>
