@@ -19,3 +19,24 @@
     Access-Control-Allow-Methods = "GET, OPTIONS"
     Cache-Control = "no-store, max-age=0"
 
+# 60-Second Gut Check PWA (IPSF LASU Chapter x NeuroDev Labs)
+[[redirects]]
+  from = "https://gutcheck.neurodevlabs.cloud/*"
+  to = "/gutcheck/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/gutcheck/*"
+  to = "/gutcheck/index.html"
+  status = 200
+
+[[headers]]
+  for = "/gutcheck/bg/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, immutable"
+
+[[headers]]
+  for = "/gutcheck/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
