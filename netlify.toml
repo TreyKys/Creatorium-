@@ -21,6 +21,18 @@
 
 # 60-Second Gut Check PWA (IPSF LASU Chapter x NeuroDev Labs)
 [[redirects]]
+  from = "/reset"
+  to = "/gutcheck/?v=reset"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/reset/"
+  to = "/gutcheck/?v=reset"
+  status = 302
+  force = true
+
+[[redirects]]
   from = "https://gutcheck.neurodevlabs.cloud/*"
   to = "/gutcheck/:splat"
   status = 200
