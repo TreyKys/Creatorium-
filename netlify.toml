@@ -33,9 +33,15 @@
   force = true
 
 [[redirects]]
+  from = "http://gutcheck.neurodevlabs.cloud/*"
+  to = "https://www.neurodevlabs.cloud/gutcheck/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "https://gutcheck.neurodevlabs.cloud/*"
-  to = "/gutcheck/:splat"
-  status = 200
+  to = "https://www.neurodevlabs.cloud/gutcheck/:splat"
+  status = 301
   force = true
 
 [[redirects]]
