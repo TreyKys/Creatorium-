@@ -1,10 +1,9 @@
 // Survival kit content.
 // LASU dates: 2026/2027 calendar approved by Senate, as published on 29 Sept 2026 (myschool.ng, myschoolgist.com).
+// First semester exams: no confirmed date. 15 Feb is what students are hearing. Once it is official, set d and e and drop tbc.
 export const CAL = [
   { d: '2027-01-01', t: 'New Year’s Day', k: 'holiday' },
-  { d: '2027-01-11', e: '2027-01-15', t: 'Last week of lectures. Late registration (₦10,000 penalty)', k: 'school' },
-  { d: '2027-01-18', e: '2027-01-22', t: 'Revision week', k: 'school' },
-  { d: '2027-01-25', e: '2027-02-12', t: 'First semester exams', k: 'exam' },
+  { d: '2027-02-15', t: 'First semester exams (rumoured start, not confirmed)', k: 'exam', tbc: true },
   { d: '2027-03-10', t: 'Eid al-Fitr (expected, by moon sighting)', k: 'holiday' },
   { d: '2027-03-15', e: '2027-03-19', t: 'Semester break', k: 'school' },
   { d: '2027-03-22', t: 'Second semester lectures begin', k: 'school' },

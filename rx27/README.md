@@ -29,7 +29,7 @@ curl -X DELETE -H "x-admin-key: $RX27_ADMIN_KEY" "https://www.neurodevlabs.cloud
 
 ## Sources
 
-- LASU 2026/2027 calendar, approved by Senate: [Myschool](https://myschool.ng/news/lasu-releases-approved-academic-calendar-2026-2027), [MySchoolGist](https://myschoolgist.com/news/lasu-academic-calendar/)
+- LASU 2026/2027 calendar, approved by Senate: [Myschool](https://myschool.ng/news/lasu-releases-approved-academic-calendar-2026-2027), [MySchoolGist](https://myschoolgist.com/news/lasu-academic-calendar/). First semester exams are shown as a rumoured 15 Feb start, because no date is confirmed; update `CAL` in `site/rx27/js/kitdata.js` once it is.
 - Stress, 740 UNN pharmacy students: [Pharmacy Education 24(1) 598](https://doi.org/10.46542/pe.2024.241.598607)
 - Resits, distinctions and hard courses, 219 OAU students: [Pharmacy Education 24(1) 238](https://doi.org/10.46542/pe.2024.241.238247)
 - Pharmacology "bulky" and memorised, Madonna University: [Pharmacy Education 26(1) 171](https://doi.org/10.46542/pe.2026.261.171182)

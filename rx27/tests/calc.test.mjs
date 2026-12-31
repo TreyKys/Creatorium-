@@ -16,5 +16,5 @@ test('nonsense gets a message, never NaN', () => {
   assert.ok(compute('dilution', { c1: 10, c2: 50, v2: 5 }).error); assert.ok(compute('crcl', { age: 9, kg: 30, scr: 1, sex: 'Male' }).error);
 });
 test('calendar is sorted, real, and starts/ends on the weekday LASU published', () => {
-  for (let i = 0; i < CAL.length; i++) { const c = CAL[i]; assert.equal(new Date(c.d + 'T00:00Z').toISOString().slice(0, 10), c.d); if (i) assert.ok(CAL[i - 1].d <= c.d, c.d); if (c.e) assert.ok(c.e > c.d); if (c.k === 'exam') { assert.equal(new Date(c.d).getUTCDay(), 1); assert.equal(new Date(c.e).getUTCDay(), 5); } }
+  for (let i = 0; i < CAL.length; i++) { const c = CAL[i]; assert.equal(new Date(c.d + 'T00:00Z').toISOString().slice(0, 10), c.d); if (i) assert.ok(CAL[i - 1].d <= c.d, c.d); if (c.e) assert.ok(c.e > c.d); if (c.k === 'exam') { assert.equal(new Date(c.d).getUTCDay(), 1); if (!c.tbc) assert.equal(new Date(c.e).getUTCDay(), 5); } }
 });

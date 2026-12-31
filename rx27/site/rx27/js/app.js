@@ -17,8 +17,9 @@ function countdown(now = Date.now()) {
   if (now < NY) { const s = Math.floor((NY - now) / 1000), d = Math.floor(s / 86400), p = v => String(v).padStart(2, '0');
     return [(d ? d + 'd ' : '') + [s / 3600 % 24, s / 60 % 60, s % 60].map(v => p(Math.floor(v))).join(':'), 'until 2027']; }
   for (const e of CAL.filter(c => c.k === 'exam')) {
-    const a = day(e.d), z = day(e.e) + DAY, sem = e.t.split(' ')[0].toLowerCase();
-    if (now < a) { const n = Math.ceil((a - now) / DAY); return [`${n} ${n === 1 ? 'day' : 'days'}`, `to ${sem} semester exams at LASU`]; }
+    const a = day(e.d), z = e.e ? day(e.e) + DAY : a + 21 * DAY, sem = e.t.split(' ')[0].toLowerCase();
+    if (now < a) { const n = Math.ceil((a - now) / DAY); return [`${n} ${n === 1 ? 'day' : 'days'}`, e.tbc ? `to ${fmtDate(e)}, the rumoured start of exams` : `to ${sem} semester exams at LASU`]; }
+    if (now < z && !e.e) return ['Exam season', 'you’ve got this'];
     if (now < z) { const n = Math.ceil((z - now) / DAY); return [`${n} ${n === 1 ? 'day' : 'days'}`, 'of exams left. You’ve got this']; }
   }
   return ['2027', 'you’re doing better than you think'];
