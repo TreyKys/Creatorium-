@@ -40,6 +40,7 @@ function home() {
     <div class="hero__grid">
       ${fitted('h1', ['New year.', 'New dose.'], { max: 170, rel: .3 })}
       <div class="hero__copy">
+        <p class="hero__from">From your friends at NeuroDev Labs</p>
         <p class="lead">Wrap your 2026 in pharmacy school. Then collect your prescription for 2027.</p>
         ${cap('Start my Wrapped', { href: '#/wrapped' })}
         <p class="tick"><b id="cd">${c0[0]}</b><span id="cdl">${c0[1]}</span></p>
