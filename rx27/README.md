@@ -9,7 +9,6 @@ IPSF-PANS LASU presents, NeuroDev Labs powers. Lives at <https://www.neurodevlab
 | `site/rx27/js/cards.js` | Card engine (canvas). Every card, both fliers and the link preview use it. |
 | `functions/rx27-wall.mjs` | Goal wall and poll: a Netlify Function storing data in Netlify Blobs. |
 | `flyers/` | Finished fliers and the script that draws them. |
-| `deploy.mjs` | Copies the live site, adds Rx27 and the homepage strip, deploys. |
 
 ```
 npm install
@@ -25,7 +24,7 @@ npm test
 curl -X DELETE -H "x-admin-key: $RX27_ADMIN_KEY" "https://www.neurodevlabs.cloud/api/rx27/wall?id=GOAL_ID"
 ```
 
-**Deploying by drag and drop** publishes the pages but not the function, so the wall would say it isn't answering. Use `deploy.mjs` or the Netlify CLI.
+**Deploying.** The live site is the `claude/jolly-brahmagupta-i7m23z` branch: Netlify publishes every push to it. Copy `site/rx27/` to `rx27/` there, and `functions/rx27-wall.mjs` to `netlify/functions/` (keep its import from `../vendor/netlify-blobs.mjs`).
 
 ## Sources
 
