@@ -16,6 +16,7 @@ export const LEVELS = ['100L', '200L', '300L', '400L', '500L', '600L', 'Alumni']
 export const MILESTONES = [
   { id: 'lab',     label: 'Survived a brutal lab',        lines: ['SURVIVED', 'THAT', 'ONE LAB'],       sub: 'It spilled. It smoked. I still wrote the report.', art: 'flask' },
   { id: 'posting', label: 'Cleared a posting',            lines: ['CLEARED', 'MY', 'POSTING'],          sub: 'Ward rounds, logbook, signature. All of it.',      art: 'capsule' },
+  { id: 'dispensing', label: 'Cleared dispensing practical', lines: ['CLEARED', 'DISPENSING', 'PRACTICAL'], sub: 'Shake well before use. I was already shaking.', art: 'capsule' },
   { id: 'script',  label: 'First prescription dispensed', lines: ['MY FIRST', 'SCRIPT', 'DISPENSED'],   sub: 'Right drug. Right dose. Shaking hands.',           art: 'capsule' },
   { id: 'exams',   label: 'Still standing after exams',   lines: ['STILL', 'STANDING'],                 sub: 'After those exams, that is a distinction.',        art: 'arch' },
   { id: 'resit',   label: 'Cleared a carryover',          lines: ['CLEARED', 'THE', 'CARRYOVER'],       sub: 'We do not say that course code out loud.',         art: 'arch' },
