@@ -27,10 +27,10 @@ export const MILESTONES = [
 ];
 
 export const NUMBERS = [
-  { id: 'reports', label: 'Lab reports written', short: 'LAB REPORTS', start: 24, step: 1, max: 400 },
-  { id: 'pdfs',    label: 'PDFs downloaded',     short: 'PDFs DOWNLOADED', start: 180, step: 10, max: 9990 },
-  { id: 'eights',  label: '8am lectures made',   short: '8AMs MADE', start: 60, step: 5, max: 400 },
-  { id: 'groups',  label: 'Group works carried', short: 'GROUPS CARRIED', start: 6, step: 1, max: 99 },
+  { id: 'reports', label: 'Lab reports written', short: 'LAB REPORTS', picks: [0, 10, 25, 50, 100], max: 400 },
+  { id: 'pdfs',    label: 'PDFs downloaded',     short: 'PDFs DOWNLOADED', picks: [0, 50, 200, 500, 1000], max: 9999 },
+  { id: 'eights',  label: '8am lectures made',   short: '8AMs MADE', picks: [0, 20, 50, 100, 150], max: 400 },
+  { id: 'groups',  label: 'Group works carried', short: 'GROUPS CARRIED', picks: [0, 2, 5, 10, 20], max: 99 },
 ];
 
 export const STRUGGLES = [
@@ -49,7 +49,7 @@ export const STRUGGLES = [
 ];
 
 export const QUIZ = [
-  { q: 'Exams are three weeks away. You are…', a: [
+  { q: 'Exams are weeks away. You are…', a: [
     ['On my second read', { xr: 2 }], ['Drawing a timetable I will ignore', { susp: 2 }],
     ['Hosting the tutorial', { eff: 2 }], ['Sorry, what exam?', { iv: 2 }] ] },
   { q: 'Group work just dropped in the chat.', a: [
