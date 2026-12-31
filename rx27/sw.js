@@ -1,5 +1,5 @@
 // Rx27 offline: everything except the live wall is saved on first visit.
-const V = 'rx27-v2';
+const V = 'rx27-v3';
 const FILES = ['./', 'css/fonts.css', 'css/app.css', 'js/app.js', 'js/ui.js', 'js/cards.js', 'js/data.js', 'js/kit.js', 'js/kitdata.js', 'js/calc.js', 'js/wall.js', 'img/pans.webp', 'img/ndevl.svg', 'img/icon.svg', 'manifest.webmanifest',
   ...[50, 65, 80, 100, 125, 150].map(w => `fonts/Dose${w}.woff2`), 'fonts/Familjen500.woff2', 'fonts/Familjen700.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
