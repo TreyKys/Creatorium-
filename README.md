@@ -19,6 +19,8 @@ uploaded to any static host as-is.
 | `assets/favicon.svg` | Neuron favicon |
 | `Context/privacy/index.html` | Context's public privacy policy, served at `/Context/privacy` |
 | `magnum-opus/privacy/index.html` | Magnum Opus's public privacy policy, served at `/magnum-opus/privacy` |
+| `rx27/` | Rx27, the 2027 New Year drop with IPSF-PANS LASU, served at `/rx27/`. Words and dates live in `rx27/js/data.js` and `rx27/js/kitdata.js`; bump `V` in `rx27/sw.js` after any edit |
+| `netlify/functions/rx27-wall.mjs` | Rx27's goal wall and poll, at `/api/rx27/wall`, stored in Netlify Blobs. Set `RX27_ADMIN_KEY` in Netlify to remove goals by hand |
 | `netlify.toml` | Netlify build/publish config (no build step; publishes the repo root) |
 
 ## Local preview
