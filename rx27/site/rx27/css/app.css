@@ -69,6 +69,7 @@ textarea.in { border-radius: 28px; resize: vertical; min-height: 112px; }
 .hero { padding-top: clamp(8px, 2vw, 24px); padding-bottom: clamp(36px, 7vw, 80px); }
 .hero__year { width: 100%; overflow: visible; }
 .hero__grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; margin-top: 22px; }
+.hero__from { font-weight: 500; font-size: 1.02rem; line-height: 1.3; margin: -8px 0 0; }
 .hero__copy { display: grid; gap: 20px; justify-items: start; align-content: start; }
 .tick { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-weight: 700; }
 .tick b { font: 900 1.5rem/1 Dose125; font-variant-numeric: tabular-nums; }

@@ -5,6 +5,7 @@ const [QN, QD] = '29|M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1
 const M = 72, INK = '#1C1300', SOFT = '#FFFBEA', Y = '#FFD60A', P = '#FF2F7D', B = '#2036FF', G = '#00854A', O = '#FF6A13', L = '#C6FF3D';
 const text = (c, s, x, y, size, col, align = 'left', w = 700) => { c.font = `${w} ${size}px Familjen`; c.fillStyle = col; c.textAlign = align; c.textBaseline = 'alphabetic'; c.fillText(s, x, y); c.textAlign = 'left'; };
 function qr(c, x, y, s) { c.fillStyle = '#fff'; c.beginPath(); c.roundRect(x, y, s, s, 26); c.fill(); const q = s * .09, k = (s - 2 * q) / QN; c.save(); c.translate(x + q, y + q); c.scale(k, k); c.fillStyle = '#000'; c.fill(new Path2D(QD)); c.restore(); }
+const FROM = 'From your friends at NeuroDev Labs';
 let seal; const names = (c, y, ink) => {
   c.drawImage(seal, M, y, 112, 112); text(c, 'Presented by', M + 134, y + 44, 26, ink); c.font = '900 38px Dose80'; c.fillStyle = ink; c.fillText('IPSF-PANS LASU', M + 134, y + 86);
   drawMark(c, W - M - 214, y + 42, 214, ink); text(c, 'Powered by NeuroDev Labs', W - M, y + 28, 26, ink, 'right');
@@ -19,7 +20,8 @@ function flyer1(c, H) { // the announcement
     [[876, 110, 168, 68, P, SOFT, .5], [924, 232, 132, 54, B, L, -.7], [836, 306, 100, 42, G, '#FF8FC7', .25]].forEach(([x, yy, w, h, a, b, r]) => { c.save(); c.translate(x + 30, yy); c.rotate(r); pill(c, -w / 2, -h / 2, w, h, a, b, .5, null); c.restore(); });
   }
   y += yh + (story ? 64 : 44);
-  y += fitBlock(c, ['HAPPY', 'NEW YEAR', 'PHARMILY'], M, y, W - 2 * M, story ? 500 : 330, INK, { fill: [[P, B], [G, SOFT], [O, P]], gap: .14 }) + (story ? 58 : 38);
+  y += fitBlock(c, ['HAPPY', 'NEW YEAR', 'PHARMILY'], M, y, W - 2 * M, story ? 500 : 330, INK, { fill: [[P, B], [G, SOFT], [O, P]], gap: .14 }) + (story ? 52 : 40);
+  text(c, FROM, M + 2, y, story ? 36 : 31, INK, 'left', 500); y += story ? 44 : 26;
   const items = [[P, '#23000F', 'PHARM.D WRAPPED', 'Your 2026, in five posters'], [B, '#FFF6E3', '2027 RX', 'Your prescription for the year'], [G, '#FFF8DF', 'THE GOAL WALL', 'Say it out loud. Get an amen'], [O, '#2B0A00', 'SURVIVAL KIT', 'Dates, dosing maths, lab reports']];
   const foot = story ? 500 : 384, h = (H - foot - y) / 4;
   items.forEach(([bg, fg, a, b], i) => { const yy = y + i * h, x = i * 40; c.fillStyle = bg; c.beginPath(); c.roundRect(x - (i ? 0 : 100), yy, W + 200, h - 10, [h / 2, 0, 0, h / 2]); c.fill(); const cap = h * .36, tx = Math.max(M, x + h * .42), hh = fitLine(c, a, tx, 0, 400, cap, fg, { measureOnly: true }); fitLine(c, a, tx, yy + (h - 10 - hh) / 2, 400, cap, fg, {}); text(c, b, W - 40, yy + (h - 10) / 2 + 11, 31, fg, 'right'); });
@@ -29,7 +31,8 @@ function flyer1(c, H) { // the announcement
 }
 function flyer2(c, H) { // the dare
   const story = H > 1500; c.fillStyle = P; c.fillRect(0, 0, W, H); const ink = '#23000F';
-  let y = story ? 150 : 64; y += fitBlock(c, ['YOU SURVIVED', '2026.', 'PROVE IT.'], M, y, W - 2 * M, story ? 560 : 440, ink, { fill: [[Y, B], [Y, B], [L, SOFT]], gap: .12 }) + (story ? 80 : 30);
+  let y = story ? 150 : 64; y += fitBlock(c, ['YOU SURVIVED', '2026.', 'PROVE IT.'], M, y, W - 2 * M, story ? 560 : 408, ink, { fill: [[Y, B], [Y, B], [L, SOFT]], gap: .12 }) + (story ? 54 : 42);
+  text(c, FROM, M + 2, y, story ? 36 : 31, ink, 'left', 500); y += story ? 66 : 8;
   const ms = MILESTONES.find(m => m.id === 'lab'), rx = ['pdfs', 'reports', 'group'].map(k => REMEDIES[k]).concat(BASE_RX[1]);
   const cards = [['form', { name: 'Tobi', form: 'susp' }, 'iodine', -1.02, -.17], ['rx', { name: 'Tobi', level: '300L', complaint: 'Presenting with a million PDFs, lab reports and group work.', items: rx }, 'picric', 1.02, .17], ['milestone', { name: 'Tobi', level: '300L', ...ms }, 'methylene', 0, -.03]];
   const bar = story ? 470 : 366, ch = story ? 900 : 780, cw = ch * 9 / 16, cy = y + ch / 2 + 20;
